@@ -9,18 +9,21 @@ const s = (tag, props = {}, ...children) => {
   return node;
 };
 
-/* West edge, north edge and width of each view, in map units (100 per degree of latitude). */
+/* West edge, north edge and width of each view, in map units (100 per degree of latitude).
+   A narrow screen gets a wider frame, so that the city names beside the coast still fit. */
 const VIEWS = [
-  { name: "All of California", box: [-60, -20, 930] },
+  { name: "All of California", box: [-60, -20, 930], narrow: [-150, -20, 1060] },
   { name: "Los Angeles", box: [452, 762, 92], areas: ["Los Angeles area"] },
   { name: "San Francisco Bay", box: [118, 392, 150], areas: ["San Francisco Bay Area"] },
 ];
-const CITIES = [ /* name, position, which side the label goes, and whether it is written over water */
+const CITIES = [ /* name, position, which side the label goes, whether it is written over water */
   ["San Francisco", -122.52, 37.77, "w", true], ["Sacramento", -121.49, 38.58, "e"], ["Los Angeles", -118.24, 34.05, "e"],
-  ["San Diego", -117.26, 32.72, "w", true], ["Palm Springs", -116.54, 33.83, "e"], ["Santa Barbara", -119.75, 34.38, "w", true],
-  ["Monterey", -121.95, 36.6, "w", true], ["Eureka", -124.16, 40.8, "e"], ["Redding", -122.39, 40.59, "e"],
+  ["San Diego", -117.26, 32.72, "w", true], ["Santa Barbara", -119.75, 34.38, "w", true], ["Eureka", -124.16, 40.8, "e"],
+  /* the rest only appear when there is room */
+  ["Palm Springs", -116.54, 33.83, "e"], ["Monterey", -121.95, 36.6, "w", true], ["Redding", -122.39, 40.59, "e"],
   ["Lake Tahoe", -119.98, 38.94, "e", true],
 ];
+const ALWAYS = 6, NARROW = 480;
 const point = (lng, lat) => [(lng + 124.6) * Math.cos((37.2 * Math.PI) / 180) * 100, (42.1 - lat) * 100];
 
 export async function drawMap(place, restaurants, { height = 1.06 } = {}) {
@@ -54,15 +57,17 @@ export async function drawMap(place, restaurants, { height = 1.06 } = {}) {
   const stage = h("div", { class: "map-stage" }, svg, tip);
   place.replaceChildren(h("div", { class: "chips map-views", role: "group", "aria-label": "Zoom" }, buttons), stage);
 
-  let box = [...VIEWS[0].box], frame;
+  const frameOf = (view) => (stage.clientWidth < NARROW && view.narrow) || view.box;
+  let current = VIEWS[0], box = [...frameOf(current)], frame;
   const paint = () => {
     const width = stage.clientWidth || 600, tall = Math.min(width * height, 760), unit = box[2] / width;
     svg.setAttribute("viewBox", `${box[0]} ${box[1]} ${box[2]} ${tall * unit}`);
     svg.style.height = `${tall}px`;
-    const zoomed = box[2] < 300;
+    const zoomed = box[2] < 300, narrow = width < NARROW;
+    cities.forEach((label, i) => label.classList.toggle("spare", narrow && i >= ALWAYS));
     for (const dot of dots.values()) dot.setAttribute("r", unit * (dot.classList.contains("lit") ? (zoomed ? 7.5 : 6) : zoomed ? 5 : 3.2));
     for (const label of cities) {
-      label.setAttribute("font-size", unit * 14);
+      label.setAttribute("font-size", unit * (narrow ? 13 : 14));
       label.setAttribute("x", label.at[0] + label.side * unit * 12);
       label.setAttribute("y", label.at[1] + unit * 5);
       label.setAttribute("stroke-width", unit * 3.5);
@@ -71,12 +76,13 @@ export async function drawMap(place, restaurants, { height = 1.06 } = {}) {
     svg.style.setProperty("--hair", unit * 0.8);
   };
   function go(view) {
+    current = view;
     buttons.forEach((b, i) => b.setAttribute("aria-pressed", String(VIEWS[i] === view)));
     cancelAnimationFrame(frame);
     const from = [...box], start = performance.now(), time = calm ? 1 : 650;
     const step = (now) => {
       const t = Math.min(1, (now - start) / time), ease = 1 - (1 - t) ** 3;
-      box = from.map((value, i) => value + (view.box[i] - value) * ease);
+      box = from.map((value, i) => value + (frameOf(view)[i] - value) * ease);
       paint();
       if (t < 1) frame = requestAnimationFrame(step);
     };
@@ -110,7 +116,7 @@ export async function drawMap(place, restaurants, { height = 1.06 } = {}) {
     if (dot) location.href = `restaurants.html#${dot.restaurant.id}`;
   });
 
-  new ResizeObserver(paint).observe(stage);
+  new ResizeObserver(() => { box = [...frameOf(current)]; paint(); }).observe(stage);
   buttons[0].setAttribute("aria-pressed", "true");
   paint();
   return {

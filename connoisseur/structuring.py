@@ -5,21 +5,28 @@ Four roles work together:
     Reader        the AI reads the paragraph and fills in a card
     Inspector     ordinary code checks that the card follows the rules in schema.py
     Fixer         if the card fails, the AI gets it back together with the Inspector's note
-    Fact-checker  ordinary code re-reads the rating and the dollar signs, and corrects them
+    Fact-checker  ordinary code corrects the rating and the dollar signs, and sends the card back
+                  to the Fixer once if some of its words are not in the paragraph at all
 
 Every step is recorded, so the website can show exactly what happened.
 """
 
 from __future__ import annotations
 
+import json
 import re
 from dataclasses import dataclass, field
 from typing import Callable, List
 
 from pydantic import ValidationError
 
-from .evidence import DOLLARS
-from .prompts import JSON_auto_repair_prompts, restaurant_data_structure_prompt_generation
+from .evidence import DOLLARS, check_card
+from .llm import AIUnavailable
+from .prompts import (
+    JSON_auto_repair_prompts,
+    restaurant_data_structure_prompt_generation,
+    second_look_prompts,
+)
 from .schema import FIELD_LABELS, Restaurant, explain_problems
 
 MAX_REPAIRS = 5
@@ -79,6 +86,47 @@ def correct_numbers(paragraph: str, card: Restaurant) -> tuple:
     return card.model_copy(update=facts), corrections
 
 
+def entries_not_found(paragraph: str, card: Restaurant) -> dict:
+    """The worded entries that the paragraph does not support. Numbers have their own check above."""
+    doubtful = {}
+    for name, found in check_card(paragraph, card.model_dump()).items():
+        group = found if isinstance(found, list) else [found]
+        if name not in ("rating", "price_range") and any(f.status == "missing" for f in group):
+            doubtful[name] = getattr(card, name)
+    return doubtful
+
+
+def take_second_look(paragraph: str, card: Restaurant, ask_ai: Callable[[str, str], str]) -> tuple:
+    """Send doubtful entries back to the AI, once.
+
+    A new answer only counts if its words really are in the paragraph. Otherwise the old entry stays
+    and is marked on the card, so that a person can decide.
+    """
+    doubtful = entries_not_found(paragraph, card)
+    if not doubtful:
+        return card, []
+    remarks = [f'{FIELD_LABELS[name]}: the words "{", ".join(value) if isinstance(value, list) else value}" '
+               "are not in the description." for name, value in doubtful.items()]
+    steps = [Step("fact-checker", card.model_dump_json(indent=4), remarks)]
+    try:
+        proposal = json.loads(trim_to_json(ask_ai(*second_look_prompts(paragraph, doubtful))))
+    except (AIUnavailable, ValueError):
+        return card, steps
+    if not isinstance(proposal, dict):
+        return card, steps
+    improved = card
+    for name in doubtful:
+        try:
+            attempt = Restaurant.model_validate({**improved.model_dump(), name: proposal.get(name)})
+        except ValidationError:
+            continue
+        if name not in entries_not_found(paragraph, attempt):
+            improved = attempt
+    if improved != card:
+        steps.append(Step("fixer", improved.model_dump_json(indent=4)))
+    return improved, steps
+
+
 def structure_restaurant(
     paragraph: str,
     ask_ai: Callable[[str, str], str],
@@ -128,4 +176,5 @@ def structure_restaurant(
     card, corrections = correct_numbers(paragraph, card)
     if corrections:
         steps.append(Step("fact-checker", card.model_dump_json(indent=4), corrections))
-    return StructuringResult(card, steps)
+    card, more_steps = take_second_look(paragraph, card, ask_ai)
+    return StructuringResult(card, steps + more_steps)

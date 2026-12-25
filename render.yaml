@@ -1,0 +1,33 @@
+# Everything Render needs to host this project, on the free plan.
+# In the Render dashboard: New > Blueprint > choose this repository.
+services:
+  # The website: plain files on Render's worldwide network, always awake.
+  - type: web
+    runtime: static
+    name: connoisseur-companion
+    buildCommand: echo "window.API_BASE = \"$API_URL\";" > site/config.js
+    staticPublishPath: site
+    envVars:
+      - key: API_URL
+        fromService: { type: web, name: connoisseur-companion-api, envVarKey: RENDER_EXTERNAL_URL }
+    headers:
+      - { path: /*, name: X-Content-Type-Options, value: nosniff }
+      - { path: /*, name: Referrer-Policy, value: strict-origin-when-cross-origin }
+      - { path: /fonts/*, name: Cache-Control, value: "public, max-age=31536000, immutable" }
+      - { path: /photos/*, name: Cache-Control, value: "public, max-age=604800" }
+
+  # The practice desk: a small Python program. On the free plan it sleeps when nobody uses it.
+  - type: web
+    runtime: python
+    name: connoisseur-companion-api
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn api.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - { key: ALLOWED_ORIGINS, value: "https://connoisseur-companion.onrender.com" }
+      # Optional, to let a real AI fill in the form. Set one of the two groups in the dashboard:
+      #   WATSONX_APIKEY and WATSONX_PROJECT_ID          (IBM watsonx, the service used in the course)
+      #   LLM_BASE_URL, LLM_MODEL and LLM_API_KEY        (any OpenAI-compatible service)
+      - { key: WATSONX_APIKEY, sync: false }
+      - { key: WATSONX_PROJECT_ID, sync: false }

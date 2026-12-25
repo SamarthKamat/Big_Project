@@ -173,7 +173,8 @@ def words_only_in(caption: str, recipe: dict) -> str:
         known = len(word) <= 3 or word.lower() in small or stem in written
         return word if known else f"<mark>{word}</mark>"
 
-    return re.sub(r"[A-Za-z]+(?:-[A-Za-z]+)*", mark, escape(caption, quote=False))
+    marked = re.sub(r"[A-Za-z]+(?:-[A-Za-z]+)*", mark, escape(caption, quote=False))
+    return marked.replace("</mark> <mark>", " ")
 
 
 def fill_pages(restaurants: list, statuses: Counter, log: dict, recipes: list) -> None:

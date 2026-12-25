@@ -55,7 +55,7 @@ $("#describe").addEventListener("submit", async (event) => {
   readButton.textContent = "Fill in the form";
 });
 
-const HELPERS = { reader: "The reader filled in the form", trimmer: "Extra words around the form were trimmed", fixer: "The fixer repaired it", "fact-checker": "The fact-checker compared the numbers" };
+const HELPERS = { reader: "The reader filled in the form", trimmer: "Extra words around the form were trimmed", fixer: "The fixer repaired it", "fact-checker": "The fact-checker compared the card with your text" };
 
 function showCard(text, entry) {
   let card = entry.card;

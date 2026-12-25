@@ -12,6 +12,7 @@ const ORDER = {
 
 const [restaurants, visits] = await Promise.all([load("restaurants.json"), load("visits.json").catch(() => [])])
   .catch(() => { count.textContent = "The restaurant list could not be loaded. Please refresh the page."; return [[], []]; });
+if (matchMedia("(max-width: 900px)").matches) $("#map-fold").open = false; /* small screens start with the list */
 const map = await drawMap($("#map"), restaurants, { height: 1.15 });
 
 for (const area of [...new Set(restaurants.map((r) => r.area))].sort()) $("#area").append(h("option", { value: area }, area));

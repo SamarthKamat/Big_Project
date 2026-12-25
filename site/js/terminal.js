@@ -6,6 +6,9 @@ import { SAMPLES } from "./samples.js";
 const screen = $("#screen"), form = $("#type-line"), line = $("#line"), question = $("#question"), box = $("#screen-box");
 let typed = [], session = 0;
 
+/* Lines drawn with === or --- end at the edge of the window instead of wrapping. */
+const show = (text) => screen.replaceChildren(...text.split(/^([=-]{8,})$/m).map((part, i) => i % 2 ? h("span", { class: "rule" }, part) : part));
+
 const DEMOS = [
   { name: "Watch: add a restaurant", keys: ["4", SAMPLES[0].text, "", "yes"] },
   { name: "Watch: delete one, then take it back", keys: ["6", "Mar de Cortez", "yes", "7", "yes"] },
@@ -19,12 +22,11 @@ async function run() {
   try {
     const answer = await api("terminal", { method: "POST", body: { typed } });
     if (mine !== session) return false;
-    screen.textContent = answer.screen;
+    show(answer.finished ? `${answer.screen}\n\n(The program has ended. Start it again below.)` : answer.screen);
     question.textContent = answer.question;
     form.hidden = answer.finished;
-    if (answer.finished) screen.textContent += "\n\n(The program has ended. Start it again below.)";
   } catch (problem) {
-    if (mine === session) screen.textContent += `\n\n${problem.message}`;
+    if (mine === session) screen.append(`\n\n${problem.message}`);
     typed.pop();
     return false;
   } finally {

@@ -1,0 +1,502 @@
+{
+    "repairs": [],
+    "number_fixes": [
+        {
+            "restaurant": 1,
+            "name": "The Gilded Artichoke",
+            "field": "price_range",
+            "ai_wrote": 3,
+            "text_says": 4
+        },
+        {
+            "restaurant": 7,
+            "name": "Velvet & Vine",
+            "field": "price_range",
+            "ai_wrote": 1,
+            "text_says": 2
+        },
+        {
+            "restaurant": 10,
+            "name": "Sapphire Soul",
+            "field": "price_range",
+            "ai_wrote": 1,
+            "text_says": 2
+        },
+        {
+            "restaurant": 11,
+            "name": "The Emerald Garden",
+            "field": "price_range",
+            "ai_wrote": 3,
+            "text_says": 4
+        },
+        {
+            "restaurant": 12,
+            "name": "Salt & Sand",
+            "field": "price_range",
+            "ai_wrote": 3,
+            "text_says": 4
+        },
+        {
+            "restaurant": 16,
+            "name": "The Blue Fig",
+            "field": "price_range",
+            "ai_wrote": 3,
+            "text_says": 4
+        },
+        {
+            "restaurant": 20,
+            "name": "The Copper Pot",
+            "field": "price_range",
+            "ai_wrote": 1,
+            "text_says": 2
+        },
+        {
+            "restaurant": 23,
+            "name": "The Silk Road",
+            "field": "price_range",
+            "ai_wrote": 1,
+            "text_says": 2
+        },
+        {
+            "restaurant": 26,
+            "name": "Surfside Grill",
+            "field": "price_range",
+            "ai_wrote": 1,
+            "text_says": 2
+        },
+        {
+            "restaurant": 31,
+            "name": "The Spice Alchemist",
+            "field": "price_range",
+            "ai_wrote": 3,
+            "text_says": 4
+        },
+        {
+            "restaurant": 34,
+            "name": "Little Sicily",
+            "field": "price_range",
+            "ai_wrote": 3,
+            "text_says": 4
+        },
+        {
+            "restaurant": 36,
+            "name": "Cielito Lindo Lounge",
+            "field": "price_range",
+            "ai_wrote": 1,
+            "text_says": 2
+        },
+        {
+            "restaurant": 38,
+            "name": "Willow & Ash",
+            "field": "price_range",
+            "ai_wrote": 3,
+            "text_says": 4
+        },
+        {
+            "restaurant": 43,
+            "name": "The Urban Orchard",
+            "field": "price_range",
+            "ai_wrote": 3,
+            "text_says": 4
+        },
+        {
+            "restaurant": 47,
+            "name": "The Matcha Manor",
+            "field": "price_range",
+            "ai_wrote": 1,
+            "text_says": 2
+        },
+        {
+            "restaurant": 50,
+            "name": "The Neon Noodle Bar",
+            "field": "price_range",
+            "ai_wrote": 1,
+            "text_says": 2
+        },
+        {
+            "restaurant": 51,
+            "name": "The Copper Tandoor",
+            "field": "price_range",
+            "ai_wrote": 1,
+            "text_says": 2
+        },
+        {
+            "restaurant": 52,
+            "name": "Miso Hungry",
+            "field": "price_range",
+            "ai_wrote": 1,
+            "text_says": 2
+        },
+        {
+            "restaurant": 53,
+            "name": "The Olive Grove",
+            "field": "price_range",
+            "ai_wrote": 1,
+            "text_says": 2
+        },
+        {
+            "restaurant": 64,
+            "name": "Midnight in Milan",
+            "field": "price_range",
+            "ai_wrote": 1,
+            "text_says": 2
+        },
+        {
+            "restaurant": 66,
+            "name": "Pho Highland",
+            "field": "price_range",
+            "ai_wrote": 3,
+            "text_says": 4
+        },
+        {
+            "restaurant": 68,
+            "name": "Saffron & Sage",
+            "field": "price_range",
+            "ai_wrote": 3,
+            "text_says": 4
+        },
+        {
+            "restaurant": 70,
+            "name": "Blue Bayou",
+            "field": "price_range",
+            "ai_wrote": 1,
+            "text_says": 2
+        },
+        {
+            "restaurant": 72,
+            "name": "The Rustic Crust",
+            "field": "price_range",
+            "ai_wrote": 1,
+            "text_says": 2
+        },
+        {
+            "restaurant": 73,
+            "name": "Siren's Call",
+            "field": "price_range",
+            "ai_wrote": 4,
+            "text_says": 2
+        },
+        {
+            "restaurant": 74,
+            "name": "The Noodle Nest",
+            "field": "price_range",
+            "ai_wrote": 1,
+            "text_says": 2
+        },
+        {
+            "restaurant": 80,
+            "name": "Taco Tesoro",
+            "field": "price_range",
+            "ai_wrote": 1,
+            "text_says": 2
+        },
+        {
+            "restaurant": 84,
+            "name": "The Salted Lemon",
+            "field": "price_range",
+            "ai_wrote": 3,
+            "text_says": 4
+        },
+        {
+            "restaurant": 86,
+            "name": "The Velvet Raven",
+            "field": "price_range",
+            "ai_wrote": 1,
+            "text_says": 2
+        },
+        {
+            "restaurant": 88,
+            "name": "The Rustic Rye",
+            "field": "price_range",
+            "ai_wrote": 3,
+            "text_says": 4
+        },
+        {
+            "restaurant": 90,
+            "name": "The Iron Kettle",
+            "field": "price_range",
+            "ai_wrote": 3,
+            "text_says": 4
+        },
+        {
+            "restaurant": 96,
+            "name": "The Painted Plate",
+            "field": "price_range",
+            "ai_wrote": 3,
+            "text_says": 4
+        },
+        {
+            "restaurant": 98,
+            "name": "The Neon Noodle",
+            "field": "price_range",
+            "ai_wrote": 1,
+            "text_says": 2
+        },
+        {
+            "restaurant": 105,
+            "name": "The Neon Mezcal",
+            "field": "price_range",
+            "ai_wrote": 1,
+            "text_says": 2
+        },
+        {
+            "restaurant": 111,
+            "name": "The Cedar Plank",
+            "field": "price_range",
+            "ai_wrote": 1,
+            "text_says": 2
+        },
+        {
+            "restaurant": 116,
+            "name": "Agave & Oak",
+            "field": "price_range",
+            "ai_wrote": 1,
+            "text_says": 2
+        },
+        {
+            "restaurant": 118,
+            "name": "Saffron Peak",
+            "field": "price_range",
+            "ai_wrote": 3,
+            "text_says": 4
+        },
+        {
+            "restaurant": 124,
+            "name": "Indigo Palms",
+            "field": "price_range",
+            "ai_wrote": 1,
+            "text_says": 2
+        },
+        {
+            "restaurant": 125,
+            "name": "The Iron Redwood",
+            "field": "price_range",
+            "ai_wrote": 1,
+            "text_says": 2
+        },
+        {
+            "restaurant": 127,
+            "name": "Mission Bloom",
+            "field": "price_range",
+            "ai_wrote": 3,
+            "text_says": 4
+        },
+        {
+            "restaurant": 131,
+            "name": "The Velvet Olive",
+            "field": "price_range",
+            "ai_wrote": 3,
+            "text_says": 4
+        },
+        {
+            "restaurant": 135,
+            "name": "The Marble Arch",
+            "field": "price_range",
+            "ai_wrote": 1,
+            "text_says": 2
+        },
+        {
+            "restaurant": 140,
+            "name": "The Silent Pebble",
+            "field": "price_range",
+            "ai_wrote": 1,
+            "text_says": 2
+        },
+        {
+            "restaurant": 142,
+            "name": "Saffron & Salt",
+            "field": "price_range",
+            "ai_wrote": 3,
+            "text_says": 4
+        },
+        {
+            "restaurant": 146,
+            "name": "The Mission Hearth",
+            "field": "price_range",
+            "ai_wrote": 1,
+            "text_says": 2
+        },
+        {
+            "restaurant": 149,
+            "name": "The Marble Fountain",
+            "field": "price_range",
+            "ai_wrote": 3,
+            "text_says": 4
+        },
+        {
+            "restaurant": 150,
+            "name": "Iron & Agave",
+            "field": "price_range",
+            "ai_wrote": 1,
+            "text_says": 2
+        },
+        {
+            "restaurant": 151,
+            "name": "The Silk Noodle",
+            "field": "price_range",
+            "ai_wrote": 1,
+            "text_says": 2
+        },
+        {
+            "restaurant": 158,
+            "name": "The Salted Fig",
+            "field": "price_range",
+            "ai_wrote": 3,
+            "text_says": 4
+        },
+        {
+            "restaurant": 159,
+            "name": "The Brass Pelican",
+            "field": "price_range",
+            "ai_wrote": 1,
+            "text_says": 2
+        },
+        {
+            "restaurant": 161,
+            "name": "The Gilded Rose",
+            "field": "price_range",
+            "ai_wrote": 3,
+            "text_says": 4
+        },
+        {
+            "restaurant": 162,
+            "name": "Taco de la Tierra",
+            "field": "price_range",
+            "ai_wrote": 3,
+            "text_says": 4
+        },
+        {
+            "restaurant": 165,
+            "name": "The Neon Noodle",
+            "field": "price_range",
+            "ai_wrote": 3,
+            "text_says": 4
+        },
+        {
+            "restaurant": 167,
+            "name": "The Iron Forge",
+            "field": "price_range",
+            "ai_wrote": 1,
+            "text_says": 2
+        },
+        {
+            "restaurant": 169,
+            "name": "The Golden Artichoke",
+            "field": "price_range",
+            "ai_wrote": 3,
+            "text_says": 4
+        },
+        {
+            "restaurant": 174,
+            "name": "The Glass Harvest",
+            "field": "price_range",
+            "ai_wrote": 4,
+            "text_says": 2
+        },
+        {
+            "restaurant": 175,
+            "name": "Taco de la Tierra",
+            "field": "price_range",
+            "ai_wrote": 1,
+            "text_says": 2
+        },
+        {
+            "restaurant": 180,
+            "name": "The Silent Pebble",
+            "field": "price_range",
+            "ai_wrote": 1,
+            "text_says": 2
+        },
+        {
+            "restaurant": 182,
+            "name": "The Velvet Orchard",
+            "field": "price_range",
+            "ai_wrote": 3,
+            "text_says": 4
+        },
+        {
+            "restaurant": 183,
+            "name": "The Gilded Rose",
+            "field": "price_range",
+            "ai_wrote": 3,
+            "text_says": 4
+        },
+        {
+            "restaurant": 186,
+            "name": "The Neon Koi",
+            "field": "price_range",
+            "ai_wrote": 1,
+            "text_says": 2
+        },
+        {
+            "restaurant": 188,
+            "name": "The Salted Fig",
+            "field": "price_range",
+            "ai_wrote": 1,
+            "text_says": 2
+        },
+        {
+            "restaurant": 189,
+            "name": "The Painted Pony",
+            "field": "price_range",
+            "ai_wrote": 1,
+            "text_says": 2
+        },
+        {
+            "restaurant": 190,
+            "name": "The Glass Onion",
+            "field": "price_range",
+            "ai_wrote": 1,
+            "text_says": 2
+        },
+        {
+            "restaurant": 193,
+            "name": "Peasant’s Feast",
+            "field": "price_range",
+            "ai_wrote": 3,
+            "text_says": 4
+        },
+        {
+            "restaurant": 195,
+            "name": "Mulvaney's B&L",
+            "field": "price_range",
+            "ai_wrote": 3,
+            "text_says": 4
+        },
+        {
+            "restaurant": 196,
+            "name": "Paula's Pancake House",
+            "field": "price_range",
+            "ai_wrote": 3,
+            "text_says": 4
+        },
+        {
+            "restaurant": 203,
+            "name": "Cactus Flower",
+            "field": "price_range",
+            "ai_wrote": 3,
+            "text_says": 4
+        },
+        {
+            "restaurant": 204,
+            "name": "Iron Griddle",
+            "field": "price_range",
+            "ai_wrote": 3,
+            "text_says": 4
+        },
+        {
+            "restaurant": 207,
+            "name": "Maple & Moss",
+            "field": "price_range",
+            "ai_wrote": 3,
+            "text_says": 4
+        },
+        {
+            "restaurant": 210,
+            "name": "Blue Velvet",
+            "field": "price_range",
+            "ai_wrote": 3,
+            "text_says": 4
+        }
+    ]
+}

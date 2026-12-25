@@ -1,0 +1,617 @@
+{
+ "Abbot Kinney": {
+  "found": "Abbot Kinney Boulevard, Venice, Los Angeles, Los Angeles County, California, 90291, United States",
+  "lat": 33.9922,
+  "lng": -118.4727
+ },
+ "Agoura Hills": {
+  "found": "Agoura Hills, Los Angeles County, California, 91301, United States",
+  "lat": 34.1482,
+  "lng": -118.7655
+ },
+ "Alhambra": {
+  "found": "Alhambra, Los Angeles County, California, United States",
+  "lat": 34.093,
+  "lng": -118.1271
+ },
+ "Altadena": {
+  "found": "Altadena, Los Angeles County, California, United States",
+  "lat": 34.1928,
+  "lng": -118.1375
+ },
+ "Anaheim": {
+  "found": "Anaheim, Orange County, California, United States",
+  "lat": 33.8348,
+  "lng": -117.9117
+ },
+ "Arts District (DTLA)": {
+  "found": "Arts District, Downtown, Los Angeles, Los Angeles County, California, 90013, United States",
+  "lat": 34.0412,
+  "lng": -118.2345
+ },
+ "Arts District, DTLA": {
+  "found": "Arts District, Downtown, Los Angeles, Los Angeles County, California, 90013, United States",
+  "lat": 34.0412,
+  "lng": -118.2345
+ },
+ "Bel Air": {
+  "found": "Bel Air, Westwood, Los Angeles, Los Angeles County, California, 90095, United States",
+  "lat": 34.0827,
+  "lng": -118.448
+ },
+ "Berkeley": {
+  "found": "Berkeley, Alameda County, California, United States",
+  "lat": 37.8708,
+  "lng": -122.2729
+ },
+ "Beverly Grove": {
+  "found": "Beverly Grove, Fairfax, Los Angeles, Los Angeles County, California, 90048, United States",
+  "lat": 34.076,
+  "lng": -118.37
+ },
+ "Beverly Hills": {
+  "found": "Beverly Hills, Los Angeles County, California, United States",
+  "lat": 34.0697,
+  "lng": -118.3963
+ },
+ "Big Sur": {
+  "found": "Big Sur, Monterey County, California, United States",
+  "lat": 36.1437,
+  "lng": -121.5646
+ },
+ "Boyle Heights": {
+  "found": "Boyle Heights, Los Angeles, Los Angeles County, California, 90033, United States",
+  "lat": 34.0437,
+  "lng": -118.2098
+ },
+ "Burbank": {
+  "found": "Burbank, Los Angeles County, California, United States",
+  "lat": 34.1812,
+  "lng": -118.3072
+ },
+ "Carmel-by-the-Sea": {
+  "found": "Carmel-by-the-Sea, Monterey County, California, United States",
+  "lat": 36.5553,
+  "lng": -121.9233
+ },
+ "Castroville": {
+  "found": "Castroville, Monterey County, California, 95012, United States",
+  "lat": 36.7641,
+  "lng": -121.7518
+ },
+ "Cerritos": {
+  "found": "Cerritos, Los Angeles County, California, 90715, United States",
+  "lat": 33.8644,
+  "lng": -118.0539
+ },
+ "Chinatown": {
+  "found": "Chinatown, Los Angeles, Los Angeles County, California, 90086, United States",
+  "lat": 34.0638,
+  "lng": -118.2359
+ },
+ "Claremont": {
+  "found": "Claremont, Los Angeles County, California, 91711, United States",
+  "lat": 34.0967,
+  "lng": -117.7198
+ },
+ "Compton": {
+  "found": "Compton, Los Angeles County, California, 90220, United States",
+  "lat": 33.8949,
+  "lng": -118.2266
+ },
+ "Culver City": {
+  "found": "Culver City, Los Angeles County, California, 90232, United States",
+  "lat": 34.0211,
+  "lng": -118.3965
+ },
+ "DTLA": {
+  "found": "Southern California Institute of Architecture, South Santa Fe Avenue, Arts District, Downtown, Los Angeles, Los Angeles County, California, 90013, United States",
+  "lat": 34.0432,
+  "lng": -118.2328
+ },
+ "Davis": {
+  "found": "Davis, Yolo County, California, United States",
+  "lat": 38.5436,
+  "lng": -121.739
+ },
+ "Downtown LA": {
+  "found": "Southern California Institute of Architecture, South Santa Fe Avenue, Arts District, Downtown, Los Angeles, Los Angeles County, California, 90013, United States",
+  "lat": 34.0432,
+  "lng": -118.2328
+ },
+ "Eagle Rock": {
+  "found": "Eagle Rock, Los Angeles, Los Angeles County, California, 90041, United States",
+  "lat": 34.139,
+  "lng": -118.2141
+ },
+ "East LA": {
+  "found": "East Los Angeles, Compton, Los Angeles County, California, United States",
+  "lat": 34.0239,
+  "lng": -118.172
+ },
+ "East Los Angeles": {
+  "found": "East Los Angeles, Compton, Los Angeles County, California, United States",
+  "lat": 34.0239,
+  "lng": -118.172
+ },
+ "Echo Park": {
+  "found": "Echo Park, Los Angeles, Los Angeles County, California, 90026, United States",
+  "lat": 34.078,
+  "lng": -118.2568
+ },
+ "Encino": {
+  "found": "Encino Neighborhood Council District, Los Angeles, Los Angeles County, California, United States",
+  "lat": 34.1591,
+  "lng": -118.5016
+ },
+ "Eureka": {
+  "found": "Eureka, Humboldt County, California, 95501, United States",
+  "lat": 40.8019,
+  "lng": -124.1708
+ },
+ "Fullerton": {
+  "found": "Fullerton, Orange County, California, United States",
+  "lat": 33.8708,
+  "lng": -117.9294
+ },
+ "Gardena": {
+  "found": "Gardena, Los Angeles County, California, 90247, United States",
+  "lat": 33.8816,
+  "lng": -118.2936
+ },
+ "Glendale": {
+  "found": "Glendale, Los Angeles County, California, United States",
+  "lat": 34.1469,
+  "lng": -118.2478
+ },
+ "Half Moon Bay": {
+  "found": "Half Moon Bay, San Mateo County, California, 94019, United States",
+  "lat": 37.4636,
+  "lng": -122.4286
+ },
+ "Healdsburg": {
+  "found": "Healdsburg, Sonoma County, California, 95448, United States",
+  "lat": 38.6107,
+  "lng": -122.8701
+ },
+ "Highland Park": {
+  "found": "Highland Park, Los Angeles, Los Angeles County, California, 90042, United States",
+  "lat": 34.1099,
+  "lng": -118.197
+ },
+ "Huntington Beach": {
+  "found": "Huntington Beach, Orange County, California, United States",
+  "lat": 33.6783,
+  "lng": -118.0
+ },
+ "Indio": {
+  "found": "Indio, Riverside County, California, United States",
+  "lat": 33.7193,
+  "lng": -116.2188
+ },
+ "Inglewood": {
+  "found": "Inglewood, Los Angeles County, California, United States",
+  "lat": 33.9562,
+  "lng": -118.3531
+ },
+ "Irvine": {
+  "found": "Irvine, Orange County, California, United States",
+  "lat": 33.6857,
+  "lng": -117.826
+ },
+ "Japantown (San Jose)": {
+  "found": "Japantown, San Jose, Santa Clara County, California, 95112, United States",
+  "lat": 37.349,
+  "lng": -121.8942
+ },
+ "Joshua Tree": {
+  "found": "Joshua Tree, San Bernardino County, California, United States",
+  "lat": 34.1234,
+  "lng": -116.3129
+ },
+ "Koreatown": {
+  "found": "Koreatown, Garden Grove, Orange County, California, 92844, United States",
+  "lat": 33.7739,
+  "lng": -117.9775
+ },
+ "La Cañada Flintridge": {
+  "found": "La Cañada Flintridge, Los Angeles County, California, 91011, United States",
+  "lat": 34.1998,
+  "lng": -118.2005
+ },
+ "La Jolla": {
+  "found": "La Jolla, San Diego, San Diego County, California, United States",
+  "lat": 32.8459,
+  "lng": -117.2576
+ },
+ "Laguna Beach": {
+  "found": "Laguna Beach, Orange County, California, United States",
+  "lat": 33.5427,
+  "lng": -117.7854
+ },
+ "Lake Tahoe (South Shore)": {
+  "found": "South Lake Tahoe, El Dorado County, California, United States",
+  "lat": 38.9319,
+  "lng": -119.978
+ },
+ "Larchmont Village": {
+  "found": "North Larchmont Boulevard, Koreatown, Los Angeles, Los Angeles County, California, 90038, United States",
+  "lat": 34.0788,
+  "lng": -118.3237
+ },
+ "Little India (Artesia)": {
+  "found": "Artesia, Los Angeles County, California, 90703, United States",
+  "lat": 33.869,
+  "lng": -118.0796
+ },
+ "Little Tokyo": {
+  "found": "Little Tokyo, Downtown, Los Angeles, Los Angeles County, California, 90013, United States",
+  "lat": 34.0485,
+  "lng": -118.2399
+ },
+ "Long Beach": {
+  "found": "Long Beach, Los Angeles County, California, United States",
+  "lat": 33.769,
+  "lng": -118.1916
+ },
+ "Los Feliz": {
+  "found": "Los Feliz, Los Angeles, Los Angeles County, California, United States",
+  "lat": 34.1077,
+  "lng": -118.2875
+ },
+ "Los Gatos": {
+  "found": "Los Gatos, Santa Clara County, California, United States",
+  "lat": 37.2266,
+  "lng": -121.9747
+ },
+ "Malibu": {
+  "found": "Malibu, Los Angeles County, California, 90265, United States",
+  "lat": 34.0356,
+  "lng": -118.6894
+ },
+ "Manhattan Beach": {
+  "found": "Manhattan Beach, Los Angeles County, California, 90266, United States",
+  "lat": 33.8873,
+  "lng": -118.4104
+ },
+ "Mendocino": {
+  "found": "Mendocino County, California, United States",
+  "lat": 39.3176,
+  "lng": -123.4126
+ },
+ "Mid-Wilshire": {
+  "found": "Mid-Wilshire, Los Angeles, Los Angeles County, California, 90019, United States",
+  "lat": 34.0569,
+  "lng": -118.3458
+ },
+ "Mission District (San Francisco)": {
+  "found": "California College of the Arts, 7th Street, Potrero Hill, Mission, San Francisco, California, 94107, United States",
+  "lat": 37.7679,
+  "lng": -122.4006
+ },
+ "Montebello": {
+  "found": "Montebello, Los Angeles County, California, 90610, United States",
+  "lat": 34.0159,
+  "lng": -118.112
+ },
+ "Monterey": {
+  "found": "Monterey County, California, United States",
+  "lat": 36.2231,
+  "lng": -121.3877
+ },
+ "Monterey Park": {
+  "found": "Monterey Park, Los Angeles County, California, United States",
+  "lat": 34.0515,
+  "lng": -118.1298
+ },
+ "Napa": {
+  "found": "Napa County, California, United States",
+  "lat": 38.4899,
+  "lng": -122.3218
+ },
+ "Napa Valley": {
+  "found": "Napa County, California, United States",
+  "lat": 38.4899,
+  "lng": -122.3218
+ },
+ "Newport Beach": {
+  "found": "Newport Beach, Orange County, California, United States",
+  "lat": 33.6086,
+  "lng": -117.8725
+ },
+ "Nob Hill (San Francisco)": {
+  "found": "Nob Hill, San Francisco, California, 94109, United States",
+  "lat": 37.7945,
+  "lng": -122.4156
+ },
+ "North Brand Boulevard in Glendale": {
+  "found": "North Brand Boulevard, Glendale City Center, Glendale, Los Angeles County, California, 91203, United States",
+  "lat": 34.1519,
+  "lng": -118.2551
+ },
+ "North Hollywood": {
+  "found": "North Hollywood Neighborhood Council District, Los Angeles, Los Angeles County, California, United States",
+  "lat": 34.165,
+  "lng": -118.3748
+ },
+ "Northridge": {
+  "found": "Northridge, Northridge South Neighborhood Council District, Los Angeles, Los Angeles County, California, 91330, United States",
+  "lat": 34.2346,
+  "lng": -118.5369
+ },
+ "Oakland": {
+  "found": "Oakland, Alameda County, California, United States",
+  "lat": 37.8045,
+  "lng": -122.2714
+ },
+ "Ojai": {
+  "found": "Ojai, Ventura County, California, 93023, United States",
+  "lat": 34.448,
+  "lng": -119.2429
+ },
+ "Old Town San Diego": {
+  "found": "Old Town, San Diego, San Diego County, California, 92110, United States",
+  "lat": 32.7553,
+  "lng": -117.1979
+ },
+ "Outer Richmond (San Francisco)": {
+  "found": "Outer Richmond, San Francisco, California, 94121, United States",
+  "lat": 37.7753,
+  "lng": -122.4978
+ },
+ "Oxnard": {
+  "found": "Oxnard, Ventura County, California, United States",
+  "lat": 34.1976,
+  "lng": -119.1804
+ },
+ "Pacoima": {
+  "found": "Pacoima Neighborhood Council, Los Angeles, Los Angeles County, California, 91331, United States",
+  "lat": 34.2625,
+  "lng": -118.427
+ },
+ "Palm Springs": {
+  "found": "Palm Springs, Riverside County, California, United States",
+  "lat": 33.8246,
+  "lng": -116.5403
+ },
+ "Pasadena": {
+  "found": "Pasadena, Los Angeles County, California, United States",
+  "lat": 34.1477,
+  "lng": -118.1442
+ },
+ "Picfair Village": {
+  "found": "Mid-City, Los Angeles, Los Angeles County, California, 90064, United States",
+  "lat": 34.0415,
+  "lng": -118.3604
+ },
+ "Redding": {
+  "found": "Redding, Shasta County, California, United States",
+  "lat": 40.5864,
+  "lng": -122.3917
+ },
+ "Redlands": {
+  "found": "Redlands, San Bernardino County, California, United States",
+  "lat": 34.055,
+  "lng": -117.1827
+ },
+ "Redondo Beach": {
+  "found": "Redondo Beach, Los Angeles County, California, 90278, United States",
+  "lat": 33.8398,
+  "lng": -118.3846
+ },
+ "Rowland Heights": {
+  "found": "Rowland Heights, Los Angeles County, California, United States",
+  "lat": 33.9734,
+  "lng": -117.8941
+ },
+ "Sacramento": {
+  "found": "Sacramento, Sacramento County, California, United States",
+  "lat": 38.5811,
+  "lng": -121.4939
+ },
+ "Sacramento (Oak Park)": {
+  "found": "University of California, Davis Medical Center, 2315, Stockton Boulevard, Med Center, Oak Park, Sacramento, Sacramento County, California, 95817, United States",
+  "lat": 38.5527,
+  "lng": -121.4518
+ },
+ "San Francisco (Pacific Heights)": {
+  "found": "California Historical Society, 2090, Jackson Street, Cow Hollow, Pacific Heights, San Francisco, California, 94123, United States",
+  "lat": 37.7934,
+  "lng": -122.4295
+ },
+ "San Gabriel": {
+  "found": "San Gabriel, Los Angeles County, California, United States",
+  "lat": 34.0991,
+  "lng": -118.1086
+ },
+ "San Gabriel Valley": {
+  "found": "San Gabriel Street, Fountain Valley, Orange County, California, 92708, United States",
+  "lat": 33.7263,
+  "lng": -117.9256
+ },
+ "San Juan Capistrano": {
+  "found": "San Juan Capistrano, Orange County, California, United States",
+  "lat": 33.5017,
+  "lng": -117.6626
+ },
+ "San Luis Obispo": {
+  "found": "San Luis Obispo County, California, United States",
+  "lat": 35.354,
+  "lng": -120.3757
+ },
+ "San Pedro": {
+  "found": "San Pedro, Los Angeles, Los Angeles County, California, 90732, United States",
+  "lat": 33.7359,
+  "lng": -118.2923
+ },
+ "Santa Barbara": {
+  "found": "Santa Barbara, Santa Barbara County, California, United States",
+  "lat": 34.4221,
+  "lng": -119.7027
+ },
+ "Santa Monica": {
+  "found": "Santa Monica, Los Angeles County, California, United States",
+  "lat": 34.0195,
+  "lng": -118.4912
+ },
+ "Sausalito": {
+  "found": "Sausalito, Marin County, California, 94965, United States",
+  "lat": 37.859,
+  "lng": -122.4855
+ },
+ "Sawtelle": {
+  "found": "Sawtelle, Los Angeles, Los Angeles County, California, 90025, United States",
+  "lat": 34.0399,
+  "lng": -118.4508
+ },
+ "Sawtelle Japantown": {
+  "found": "Sawtelle, Los Angeles, Los Angeles County, California, 90025, United States",
+  "lat": 34.0399,
+  "lng": -118.4508
+ },
+ "Sherman Oaks": {
+  "found": "Sherman Oaks Neighborhood Council District, Los Angeles, Los Angeles County, California, United States",
+  "lat": 34.1509,
+  "lng": -118.449
+ },
+ "Silver Lake": {
+  "found": "Silver Lake, Echo Park, Los Angeles, Los Angeles County, California, 90026, United States",
+  "lat": 34.0897,
+  "lng": -118.2694
+ },
+ "Solana Beach": {
+  "found": "Solana Beach, San Diego County, California, 92075, United States",
+  "lat": 32.9919,
+  "lng": -117.2678
+ },
+ "Solvang": {
+  "found": "Solvang, Santa Barbara County, California, 93464, United States",
+  "lat": 34.5961,
+  "lng": -120.1384
+ },
+ "South Lake Tahoe": {
+  "found": "South Lake Tahoe, El Dorado County, California, United States",
+  "lat": 38.9319,
+  "lng": -119.978
+ },
+ "South Pasadena": {
+  "found": "South Pasadena, Los Angeles County, California, 91030, United States",
+  "lat": 34.1133,
+  "lng": -118.1478
+ },
+ "St. Helena": {
+  "found": "St. Helena, Napa County, California, 94574, United States",
+  "lat": 38.5052,
+  "lng": -122.47
+ },
+ "Studio City": {
+  "found": "Studio City Neighborhood Council District, Los Angeles, Los Angeles County, California, 91604, United States",
+  "lat": 34.1484,
+  "lng": -118.3962
+ },
+ "Tarzana": {
+  "found": "Tarzana Neighborhood Council District, Los Angeles, Los Angeles County, California, 91356, United States",
+  "lat": 34.1689,
+  "lng": -118.5366
+ },
+ "Tehrangeles (Westwood)": {
+  "found": "Westwood, Los Angeles, Los Angeles County, California, 90095, United States",
+  "lat": 34.0669,
+  "lng": -118.4399
+ },
+ "Temecula": {
+  "found": "Temecula, Riverside County, California, United States",
+  "lat": 33.4946,
+  "lng": -117.1474
+ },
+ "Temescal (Oakland)": {
+  "found": "Temescal, North Oakland, Oakland, Alameda County, California, 94609, United States",
+  "lat": 37.836,
+  "lng": -122.2626
+ },
+ "The Inner Richmond (San Francisco)": {
+  "found": "Inner Richmond, Richmond District, San Francisco, California, 94118, United States",
+  "lat": 37.7786,
+  "lng": -122.4642
+ },
+ "Topanga": {
+  "found": "Topanga, Los Angeles County, California, 90290, United States",
+  "lat": 34.0676,
+  "lng": -118.5957
+ },
+ "Topanga Canyon": {
+  "found": "Topanga, Los Angeles County, California, 90290, United States",
+  "lat": 34.0676,
+  "lng": -118.5957
+ },
+ "Torrance": {
+  "found": "Torrance, Los Angeles County, California, United States",
+  "lat": 33.8371,
+  "lng": -118.3414
+ },
+ "Truckee": {
+  "found": "Truckee, Nevada County, California, United States",
+  "lat": 39.3279,
+  "lng": -120.1836
+ },
+ "Truckee (Lake Tahoe)": {
+  "found": "Truckee, Nevada County, California, United States",
+  "lat": 39.3279,
+  "lng": -120.1836
+ },
+ "Van Nuys": {
+  "found": "Van Nuys Neighborhood Council District, Los Angeles, Los Angeles County, California, 91411, United States",
+  "lat": 34.1866,
+  "lng": -118.4487
+ },
+ "Venice Beach": {
+  "found": "Venice Beach, Venice, Los Angeles, Los Angeles County, California, United States",
+  "lat": 33.98,
+  "lng": -118.4688
+ },
+ "West Hollywood": {
+  "found": "West Hollywood, Los Angeles County, California, United States",
+  "lat": 34.0923,
+  "lng": -118.3693
+ },
+ "Westminster": {
+  "found": "Westminster, Orange County, California, United States",
+  "lat": 33.7579,
+  "lng": -117.9859
+ },
+ "Westwood": {
+  "found": "Westwood, Los Angeles, Los Angeles County, California, 90095, United States",
+  "lat": 34.0669,
+  "lng": -118.4399
+ },
+ "Whittier": {
+  "found": "Whittier, Los Angeles County, California, United States",
+  "lat": 33.9749,
+  "lng": -118.0339
+ },
+ "Williams": {
+  "found": "Williams, Colusa County, California, 95987, United States",
+  "lat": 39.1547,
+  "lng": -122.1498
+ },
+ "Wilmington": {
+  "found": "Wilmington, Los Angeles, Los Angeles County, California, 90749, United States",
+  "lat": 33.78,
+  "lng": -118.2625
+ },
+ "Yosemite (Mariposa)": {
+  "found": "Mariposa County, California, United States",
+  "lat": 37.5701,
+  "lng": -119.9037
+ },
+ "Yountville": {
+  "found": "Yountville, Napa County, California, United States",
+  "lat": 38.4022,
+  "lng": -122.3595
+ },
+ "historic center of Chinatown": {
+  "found": "Chinatown, Los Angeles, Los Angeles County, California, 90086, United States",
+  "lat": 34.0638,
+  "lng": -118.2359
+ }
+}

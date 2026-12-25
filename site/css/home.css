@@ -9,7 +9,7 @@
 .desk .index-card .card-top { padding-inline: 16px; }
 .desk .index-card dd { font-size: .95rem; }
 .desk .print { position: absolute; width: 25%; border: 7px solid #fff; border-bottom-width: 24px; rotate: -7deg; left: 14%; bottom: -46px; z-index: 0; }
-.desk-note { grid-column: 2; }
+.desk-note { grid-column: 2; justify-self: end; width: 48%; }
 .replay { background: none; border: 0; padding: 8px 4px; color: #fff; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
 .pen { position: absolute; z-index: 4; width: 132px; height: 36px; left: 0; top: 0; opacity: 0; pointer-events: none; transform-origin: 2px 20px; }
 
@@ -57,7 +57,7 @@ mark.found { --c: #a6e8b9; padding: 0 .3em; font-weight: 700; box-shadow: 0 0 0 
 .bar { display: flex; gap: 2px; height: 44px; margin: 14px 0 6px; }
 .bar span { background: var(--b); min-width: 3px; }
 .bar span:first-child { border-radius: 4px 0 0 4px; } .bar span:last-child { border-radius: 0 4px 4px 0; }
-.facts .exact { --b: #0c6872; } .facts .reworded { --b: #58b3b5; } .facts .missing { --b: #ff8126; }
+.facts .exact { --b: #00698f; } .facts .reworded { --b: #1fa9c6; } .facts .missing { --b: #ee6c14; } /* checked for colour-blind readers */
 .facts dl > div { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #b9dcda; }
 .facts dl > div::before { content: ""; width: 16px; height: 16px; border-radius: 3px; background: var(--b); flex: none; }
 .facts dd { margin-left: auto; font-size: 1.5rem; font-weight: 700; }

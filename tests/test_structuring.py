@@ -59,6 +59,29 @@ class StructuringTests(unittest.TestCase):
         structure_restaurant(PARAGRAPH, ai)
         self.assertIn("mismatched chairs and a tiny herb garden", ai.requests[1][1])
 
+    def test_words_that_are_not_in_the_text_go_back_to_the_ai_once(self):
+        copied = json.dumps({**CARD, "type": "upscale steakhouse"})
+        ai = ScriptedAI(copied, '{"type": "cozy soup bar", "name": "Something Else"}')
+        result = structure_restaurant(PARAGRAPH, ai)
+        self.assertEqual(result.card.model_dump(), CARD)  # only the doubtful box was touched
+        self.assertEqual([step.role for step in result.steps], ["reader", "fact-checker", "fixer"])
+        self.assertIn('"upscale steakhouse" are not in the description', result.steps[1].problems[0])
+        self.assertNotIn("steakhouse", ai.requests[1][1].split("Read the description again")[1])
+
+    def test_a_second_answer_that_is_not_in_the_text_either_is_refused(self):
+        copied = json.dumps({**CARD, "type": "upscale steakhouse"})
+        for answer in ('{"type": "rooftop lounge"}', '{"type": null}', "[]", "I am not sure."):
+            ai = ScriptedAI(copied, answer)
+            result = structure_restaurant(PARAGRAPH, ai)
+            self.assertEqual(result.card.type, "upscale steakhouse")
+            self.assertEqual([step.role for step in result.steps], ["reader", "fact-checker"])
+            self.assertEqual(len(ai.requests), 2)
+
+    def test_an_invented_dish_is_removed(self):
+        invented = json.dumps({**CARD, "signatures": ["roasted poblano chowder", "lobster thermidor"]})
+        result = structure_restaurant(PARAGRAPH, ScriptedAI(invented, '{"signatures": ["roasted poblano chowder"]}'))
+        self.assertEqual(result.card.signatures, ["roasted poblano chowder"])
+
     def test_words_around_the_card_are_trimmed_without_asking_the_ai_again(self):
         ai = ScriptedAI(f"Sure! Here is the card:\n```json\n{GOOD}\n```")
         result = structure_restaurant(PARAGRAPH, ai)

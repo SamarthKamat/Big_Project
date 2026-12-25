@@ -7,6 +7,8 @@ Function names match the course notebooks.
 
 from __future__ import annotations
 
+import json
+
 # The worked example: the second restaurant in the course file, as the course asks.
 EXAMPLE_RESTAURANT_PARAGRAPH = (
     "Down in **Santa Monica**, **Mar de Cortez** serves as a **sun-drenched**, **casual taqueria** "
@@ -73,6 +75,44 @@ Input Restaurant Description: {restaurant_paragraph}
 Output:
 """
     return base_system_msg, base_user_prompt
+
+
+def second_look_prompts(restaurant_paragraph, doubtful):
+    """Brief for the second look: entries whose words the fact-checker could not find in the text.
+
+    The brief above contains examples such as "upscale steakhouse", and now and then the AI copies an
+    example instead of reading, like a pupil copying the model answer. So this brief has none.
+    """
+    second_look_system_msg = (
+        "You are a careful data-entry specialist for a restaurant guide. A fact-checker could not find "
+        "some entries of a record in the restaurant's description. You correct them, using only words "
+        "from the description. You reply with one JSON object and nothing else."
+    )
+    fields = "\n".join(f'- "{name}": {SECOND_LOOK_GUIDE[name]}' for name in doubtful)
+    second_look_prompt = f"""Restaurant description, the only source of facts:
+{restaurant_paragraph}
+
+The words of these entries are not in the description:
+{json.dumps(doubtful, indent=4, ensure_ascii=False)}
+
+Read the description again and write each entry anew:
+{fields}
+
+Reply with one JSON object that has exactly these fields: {", ".join(doubtful)}.
+"""
+    return second_look_system_msg, second_look_prompt
+
+
+SECOND_LOOK_GUIDE = {
+    "name": "the restaurant's name, exactly as written in the description.",
+    "location": "the city, town or neighbourhood, as written in the description.",
+    "type": "what kind of venue it is, in the words of the description.",
+    "food_style": "the cuisine or kind of food, in the words of the description.",
+    "vibe": "the mood, in a few words of the description, or null if it says nothing about the mood.",
+    "environment": "what the place looks like or where it stands, in one short phrase of the description.",
+    "signatures": "a list of the dishes or drinks the description names.",
+    "shortcomings": "a list of the complaints in the description, or [] if there are none.",
+}
 
 
 def JSON_auto_repair_prompts(candidate_json_output, error_message):

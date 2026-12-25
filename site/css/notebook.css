@@ -1,0 +1,46 @@
+/* The lab notebooks, shown as ordinary pages. */
+.page-head .buttons { margin-top: 22px; }
+.page-head .button.quiet { color: #fff; }
+.notebook-frame { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 0 clamp(28px, 4vw, 64px); padding: clamp(28px, 4vw, 56px) var(--side); align-items: start; }
+.contents { position: sticky; top: 24px; font-size: .98rem; line-height: 1.4; }
+.contents h2 { font: 700 1rem/1.4 var(--body); margin-bottom: 10px; }
+.contents ol { list-style: none; padding: 0; display: grid; gap: 2px; border-left: 3px solid var(--foam); }
+.contents a { display: block; padding: 6px 0 6px 14px; text-decoration: none; margin-left: -3px; border-left: 3px solid transparent; }
+.contents a:hover { border-color: var(--poppy); text-decoration: underline; }
+.notebook { min-width: 0; max-width: 900px; }
+.notebook .cell { margin-bottom: 20px; }
+.notebook .text_cell_render, .notebook .jp-RenderedMarkdown { line-height: 1.65; }
+.notebook h2 { font-size: clamp(1.5rem, 1.1rem + 1.3vw, 2.1rem); margin: 44px 0 14px; scroll-margin-top: 20px; }
+.notebook h2 strong, .notebook h3 strong { font-weight: inherit; }
+.notebook h3 { font-size: 1.3rem; margin: 30px 0 10px; }
+.notebook h4 { font-size: 1.1rem; margin: 22px 0 8px; }
+.notebook p, .notebook ul, .notebook ol, .notebook table { margin: 0 0 14px; }
+.notebook ul, .notebook ol { padding-left: 1.4em; }
+.notebook li { margin-bottom: 6px; }
+.notebook hr { border: 0; border-top: 2px solid var(--foam); margin: 28px 0; }
+.notebook img { height: auto; }
+.notebook code { font: .92em/1.5 var(--typed); background: var(--foam); padding: .1em .35em; border-radius: 4px; overflow-wrap: anywhere; }
+.notebook pre { margin: 0; font: .9rem/1.6 var(--typed); white-space: pre-wrap; overflow-wrap: anywhere; }
+.notebook pre code { background: none; padding: 0; font: inherit; }
+.notebook blockquote { margin: 0 0 16px; padding: 14px 20px; background: #fff7d6; border-left: 6px solid var(--name); }
+.notebook blockquote > :last-child { margin-bottom: 0; }
+.notebook table { border-collapse: collapse; display: block; overflow-x: auto; }
+.notebook th, .notebook td { text-align: start; padding: 8px 14px 8px 0; border-bottom: 1px solid #cfe0e5; vertical-align: top; }
+.notebook .highlight { background: #f2f8f8; border: 1px solid #cfe3e4; border-radius: 8px; padding: 16px 18px; }
+.notebook .output_wrapper, .notebook .output { margin-top: 0; }
+.notebook .output_area { margin-top: 8px; padding: 14px 18px; background: #0b1f2c; color: #d9f2e5; border-radius: 8px; max-height: 480px; overflow: auto; }
+.notebook .output_area + .output_area { margin-top: 6px; }
+.notebook .output_area img { max-width: 100%; }
+.notebook .output_area:has(img) { max-height: none; }
+.notebook .output_stderr pre { color: #ffd9a8; }
+/* the colours of the code */
+.notebook .k, .notebook .kn, .notebook .kc, .notebook .ow { color: #0a5c66; font-weight: 700; }
+.notebook .s, .notebook .s1, .notebook .s2, .notebook .sa, .notebook .sd, .notebook .se, .notebook .si { color: #96400b; }
+.notebook .c1, .notebook .cm { color: #54697a; font-style: italic; }
+.notebook .mi, .notebook .mf { color: #7a2d8c; }
+.notebook .nf, .notebook .nc { color: #14457e; font-weight: 700; }
+@media (max-width: 960px) {
+  .notebook-frame { grid-template-columns: minmax(0, 1fr); }
+  .contents { position: static; margin-bottom: 32px; }
+  .contents a { padding-block: 9px; }
+}

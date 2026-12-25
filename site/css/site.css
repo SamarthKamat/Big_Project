@@ -148,5 +148,6 @@ mark.two { background-image: linear-gradient(var(--c) 50%, var(--c2) 50%); }
 .dot.lit { fill: var(--poppy); stroke: #fff; stroke-width: var(--ring); opacity: 1; }
 .city { fill: var(--ink); stroke: #d9efec; paint-order: stroke; stroke-linejoin: round; font-weight: 600; pointer-events: none; }
 .city.water { fill: #fff; stroke: var(--deep); }
+.city.spare { display: none; }
 .tip { position: absolute; left: 0; top: 0; background: var(--ink); color: #fff; border-radius: 6px; padding: 8px 12px; font-size: .92rem; line-height: 1.4; pointer-events: none; max-width: 240px; z-index: 2; }
 .tip b { display: block; }

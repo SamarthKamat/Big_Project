@@ -20,6 +20,7 @@
 .finder { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); }
 .found { padding: 28px 28px 64px var(--side); }
 .finder-map { background: var(--deep); padding: 28px var(--side) 28px 28px; color: #fff; position: sticky; top: 0; align-self: start; min-height: 100vh; }
+.finder-map summary { display: none; padding: 16px 0; font-weight: 700; cursor: pointer; }
 .found-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 20px; margin-bottom: 16px; }
 .found-bar p { font-weight: 700; font-size: 1.15rem; }
 .found-bar select { min-height: 44px; border: 1.5px solid #9db8c2; border-radius: 8px; background: #fff; padding: 4px 10px; margin-left: 6px; }
@@ -76,7 +77,8 @@
 @media (max-width: 900px) {
   .finder { grid-template-columns: 1fr; }
   .found { padding-right: var(--side); }
-  .finder-map { position: static; min-height: 0; padding: 28px var(--side); order: -1; }
+  .finder-map { position: static; min-height: 0; padding: 0 var(--side); order: -1; }
+  .finder-map summary { display: list-item; } .finder-map[open] { padding-bottom: 28px; }
   .evidence, .visit, .dish, .visits article { grid-template-columns: 1fr; }
 }
 @media (max-width: 520px) {
@@ -118,6 +120,7 @@ textarea.sheet { width: 100%; border: 0; border-top: 6px solid var(--margin-red)
 .problem { margin-top: 14px; color: #a7251e; font-weight: 700; }
 .terminal { margin: 18px 0; background: #0b1f2c; color: #d9f2e5; font: 1rem/1.6 var(--typed); border-radius: 8px; height: min(560px, 74vh); overflow: auto; padding: 22px; overscroll-behavior: contain; cursor: text; }
 .terminal pre { margin: 0; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+.terminal .rule { display: inline-block; width: 100%; overflow: hidden; white-space: pre; vertical-align: bottom; }
 .type-line { display: flex; flex-wrap: wrap; align-items: baseline; }
 .type-line label { white-space: pre-wrap; color: #ffd21f; max-width: 100%; }
 .type-line input { flex: 1 1 180px; min-height: 36px; background: none; border: 0; border-bottom: 1px dashed #4f7a8c; color: #fff; padding: 0 4px; caret-color: var(--poppy); }
