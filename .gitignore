@@ -1,0 +1,14 @@
+# Python leftovers
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Safety copies and change logs written by the command-line tool
+*.backup.json
+*.changes.jsonl
+
+# Secrets never belong in the repository
+.env
