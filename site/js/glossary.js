@@ -15,7 +15,7 @@ export const GLOSSARY = [
   { key: "caption", word: "Caption", meaning: "A sentence or two describing what a picture shows. Once a photo has one, you can search for it.", like: "The line under a newspaper photo." },
   { key: "multimodal", word: "Multimodal", meaning: "Able to work with more than one kind of information, here text and photos.", like: "Reading a recipe and looking at the picture next to it." },
   { key: "command-line", word: "Command line", meaning: "Using a computer by typing answers to its questions instead of clicking.", like: "Texting with a program." },
-  { key: "unit-test", word: "Unit test", meaning: "A tiny robot that uses the program and checks that the right thing happened. Ours press the buttons after every change to the code.", like: "Tugging the seat belt before you drive off." },
+  { key: "unit-test", word: "Unit test", meaning: "A tiny robot that uses the program and checks that the right thing happened. Ours can press every button again in seconds, after any change to the code.", like: "Tugging the seat belt before you drive off." },
   { key: "api", word: "API", meaning: "The hatch between this website and the program behind it: a request goes in, an answer comes out.", like: "The window between a restaurant's dining room and its kitchen." },
   { key: "open-model", word: "Open model", meaning: "An AI model that anyone may download and run on their own computer.", like: "A published recipe, as opposed to a secret one." },
 ];
