@@ -6,6 +6,7 @@ something, and the oldest copies are cleared away when there are too many.
 
 from __future__ import annotations
 
+import atexit
 import hashlib
 import shutil
 import tempfile
@@ -22,6 +23,7 @@ class PracticeDesks:
         self.reserved_ids = set(reserved_ids)
         self.limit = limit
         self.folder = Path(tempfile.mkdtemp(prefix="practice-desks-"))
+        atexit.register(shutil.rmtree, self.folder, ignore_errors=True)  # nothing is left behind when the server stops
         self.lock = threading.Lock()
 
     def _path(self, visitor: str) -> Path:
