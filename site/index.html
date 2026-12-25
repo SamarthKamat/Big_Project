@@ -76,7 +76,7 @@
       <div class="job">
         <p class="who code">Done by plain code</p>
         <h3>The fact-checker goes back to the text</h3>
-        <p>A form can be perfectly filled in and still be wrong. So ordinary code returns to the paragraph and looks for every single fact. It also counts the dollar signs itself, because AI is surprisingly bad at counting.</p>
+        <p>A form can be perfectly filled in and still be wrong. So ordinary code returns to the paragraph and looks for every single fact. It counts the dollar signs itself, because AI is surprisingly bad at counting. And when a box holds words that are not in the text, the AI has to read again.</p>
       </div>
       <figure class="proof">
         <div class="count sheet lifted">
@@ -119,17 +119,16 @@ Cancelled. Nothing was changed.</pre>
 </section>
 
 <section class="band foam" id="trust">
-  <h2>The forms were perfect. The numbers were not.</h2>
+  <h2>The forms were perfect. The facts were not.</h2>
   <div class="trust">
     <div>
-      <p class="lead">The AI got the shape of <span data-stat="valid_first_time">210</span> forms out of 210 right at the first attempt. Yet in <strong><span data-stat="restaurants_corrected">58</span></strong> of them it had miscounted the dollar signs. A tidy form that says 3 looks just as trustworthy as one that says 4, and only the fact-checker noticed.</p>
-      <h3>What it still cannot promise</h3>
-      <ul class="plain">
-        <li>The fact-checker knows whether words are in the text, not whether the text is true.</li>
-        <li>An AI can choose an odd word without breaking any rule. That is why a person has the last say.</li>
-        <li>These restaurants are practice data from a course. Please do not set off for dinner.</li>
-      </ul>
+      <p class="lead">The AI got the shape of <span data-stat="valid_first_time">210</span> forms out of 210 right at the first attempt. A checklist would have waved every one of them through. Only the fact-checker saw what was wrong inside.</p>
+      <h3>It miscounted</h3>
+      <p>On <strong data-stat="restaurants_corrected">71</strong> forms the price was wrong, because the AI had miscounted the dollar signs. A tidy form that says 3 looks just as trustworthy as one that says 4.</p>
+      <h3>It copied the model answer</h3>
+      <p>The written brief mentions "upscale steakhouse", purely as an example. For <strong data-stat="examples_copied">4</strong> restaurants the AI wrote exactly that, like a pupil copying from the board. One of them is really a breezy Oaxacan kitchen by the beach. Those words were nowhere in the text, so the forms went back to be read again.</p>
     </div>
+    <div>
     <figure class="facts" id="facts">
       <figcaption>Where the <span data-stat="facts_total">2,050</span> facts on the cards were found</figcaption>
       <div class="bar" role="img" aria-label="Word for word in the text 92 percent, in other words 7 percent, not found 1 percent" data-stat-label="facts_label">
@@ -141,6 +140,13 @@ Cancelled. Nothing was changed.</pre>
         <div class="missing"><dt>Not found, needs a person's eye</dt><dd data-stat="missing_share">1%</dd></div>
       </dl>
     </figure>
+      <h3>What it still cannot promise</h3>
+      <ul class="plain">
+        <li>The fact-checker knows whether words are in the text, not whether the text is true.</li>
+        <li>An AI can choose an odd word without breaking any rule. That is why a person has the last say.</li>
+        <li>These restaurants are practice data from a course. Please do not set off for dinner.</li>
+      </ul>
+    </div>
   </div>
 </section>
 

@@ -29,7 +29,7 @@
   <h2>The whole project in one minute</h2>
   <div class="aloud sheet lifted">
     <p>Imagine a box with 210 handwritten notes about restaurants and 118 food photos. Lovely to read. Useless if you want to know, right now, where to get good seafood for a fair price.</p>
-    <p>So we hired some helpers. One reads each note and fills in an index card: name, place, food, price, rating, and what the place is famous for. A strict inspector checks that every card is filled in properly and sends the bad ones to a fixer. A fact-checker compares each card with the original note. Another helper looks at the photos and describes them in words.</p>
+    <p>So we hired some helpers. One reads each note and fills in an index card: name, place, food, price, rating, and what the place is famous for. A strict inspector checks that every card is filled in properly and sends the bad ones to a fixer. A fact-checker compares each card with the original note and sends it back if something does not match. Another helper looks at the photos and describes them in words.</p>
     <p>Now the messy box is a tidy filing cabinet that anyone can search in a second. And at the front desk a person can add a card, correct it or throw it away, but only after answering one question: are you sure?</p>
     <p>Three of the helpers are AI: the reader, the fixer and the one who describes photos. The inspector and the fact-checker are ordinary code, because checking should never depend on a good guess.</p>
   </div>
@@ -71,7 +71,7 @@
 <section class="band foam" id="questions">
   <h2>Questions people ask</h2>
   <div class="faq">
-    <details open><summary>Why not let the AI do everything?</summary><p>Because it is sometimes wrong and never says so. In this project it wrote the wrong price for <span data-stat="restaurants_corrected">58</span> of 210 restaurants, each time in a perfectly tidy form. Checking by plain code, and a final yes from a person, cost almost nothing and catch what the AI cannot see about itself.</p></details>
+    <details open><summary>Why not let the AI do everything?</summary><p>Because it is sometimes wrong and never says so. In this project it wrote the wrong price for <span data-stat="restaurants_corrected">58</span> of 210 restaurants, each time in a perfectly tidy form. A few times it even copied an example from its instructions instead of reading the text. Checking by plain code, and a final yes from a person, cost almost nothing and catch what the AI cannot see about itself.</p></details>
     <details><summary>Did the AI make things up?</summary><p>Rarely. Of <span data-stat="facts_total">2,050</span> facts on the cards, <span data-stat="exact_share">92%</span> are word for word in the original text and <span data-stat="reworded_share">7%</span> are there in other words. The remaining <span data-stat="missing_share">1%</span> could not be matched and are marked on the card, so a person can look.</p></details>
     <details><summary>Which AI is it?</summary><p>The course uses IBM Granite for text and Meta's Llama for photos, on IBM's computers. Those answer only inside the course's own lab. So everything you see here was made with two open models running on one ordinary computer: IBM Granite 4.0 H Tiny for the text and Qwen3-VL 4B for the photos. The notebooks switch to IBM's versions by themselves when you open them in the lab.</p></details>
     <details><summary>Would it not be quicker by hand?</summary><p>At two minutes a card, 210 cards are seven hours of typing. The AI needed <span data-stat="minutes_lab_1">30</span> minutes on a computer without a graphics card, and it does not get bored at card 150.</p></details>
@@ -87,7 +87,7 @@
   <div class="tech">
     <ul class="plain">
       <li><b>Extraction:</b> one-shot prompt, Pydantic schema, LLM repair loop with the validator's report and the source text, at most five rounds.</li>
-      <li><b>Checking:</b> a rule-based fact-finder aligns every value with character ranges in the source. Rating and price are read by regular expression and override the model.</li>
+      <li><b>Checking:</b> a rule-based fact-finder aligns every value with character ranges in the source. Rating and price are read by regular expression and override the model. Entries whose words are not in the text go back to the model once, and the new answer only counts if the text supports it.</li>
       <li><b>Captions:</b> a vision model with one prompt for recipes and one that adds the diner's review as context.</li>
       <li><b>Data management:</b> a menu-driven command-line app. Every write is confirmed, validated, saved atomically with a backup, and logged so it can be undone. Record numbers are never reused.</li>
       <li><b>This site:</b> plain HTML, CSS and JavaScript on Render's static hosting, with a small FastAPI service behind the practice desk. The terminal there replays the real command-line app.</li>

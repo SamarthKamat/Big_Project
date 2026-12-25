@@ -55,9 +55,21 @@ DISH_ENDS = (  # words after which the dishes are over and something else begins
     r"making|bringing|all|amid|amidst|alongside|against|surrounded|inside|under|beneath|overlooking|in an?|in the|in its|"
     r"at an?|on an?|with an?|with views|for an?|to a|as)\s"
 )
-COMPLAINT_CUES = (
-    r"however|unfortunately|downsides?|drawbacks?|be warned|complain\w*|criticiz\w*|the only (?:catch|issue|"
-    r"complaint|gripe)|can be|tends? to|may find|noted? that|but|though|although|yet"
+GRUMBLE_AHEAD = (  # after these words, even a mild remark is a complaint
+    r"however|unfortunately|sadly|be warned|(?:the )?(?:only |one |main )?(?:downside|drawback|catch|issue|complaint|gripe)s?"
+    r"(?:\s+(?:is|are|was)(?: that)?)?"
+)
+MILDLY_PUT = r"can (?:get|be|feel|become)|might|may|tends? to|a bit|a little|quite|rather|slightly"
+COULD_BE_BETTER = (
+    r"slow|wait\w*|lines?|queues?|loud|crowd\w*|parking|prices?|pricey|expensive|small|limited|brusque|inconsistent|sells? out|"
+    r"sold out|reserv\w+|dated|tight|salty|dim|dark|busy|hard|difficult|steep|uneven|lacks?|cash|closed|hectic|smoky|higher|"
+    r"service|noise|weeks (?:ahead|in advance)"
+)
+PLAINLY_BAD = (  # these are a complaint all by themselves
+    r"painful(?:ly)?|too (?:loud|slow|small|salty|dark|crowded|expensive|hot|cold|sweet|long)|nightmare|headache|"
+    r"rude|cramped|overpriced|disappoint\w*|terribl[ey]|awful\w*|horribl[ey]|bland|dirty|deafening|noisy|overcrowded|"
+    r"long (?:waits?|lines?|queues?)|slow service|service (?:is|was) slow|no parking|understaffed|stale|soggy|greasy|undercooked|"
+    r"expensive night out"
 )
 SETTING_WORDS = (
     r"patio|garden|courtyard|terrace|deck|rooftop|view|views|overlook\w*|dining room|interior|decor|"
@@ -159,13 +171,14 @@ def _venue(text: str) -> str:
     if kind:
         return kind
     pattern = rf"\b((?:(?:{MANNERS})[\s,]+(?:and\s+)?)*(?:[\w'’-]+\s+)?(?:{VENUES}))\b"
-    found = [re.sub(r"^\S*[A-Z'’]\S*\s+(?=\S+$)|^(?:a|an|the|my|our|this|that)\s+", "", m.group(1)).lower()
+    a_name = rf"^(?!(?:{CUISINES})\b)\S*[A-Z'’]\S*\s+(?=\S+$)"  # "Luna Bar" is a name, "Mexican cafe" is not
+    found = [re.sub(rf"{a_name}|^(?:a|an|the|my|our|this|that)\s+", "", m.group(1))
              for m in re.finditer(pattern, text, flags=re.I)]
     if not found:
         return "restaurant"
     generic = re.compile(r"(?:restaurant|kitchen|dining room|room|house|hall|counter|stand|bar|spot|place|market)$", re.I)
     found.sort(key=lambda phrase: (bool(generic.search(phrase)), -len(phrase.split())))
-    return _clean(found[0])
+    return _clean(found[0]) if " " in found[0] else found[0].lower()
 
 
 def _cuisine(text: str) -> str:
@@ -219,17 +232,17 @@ def _setting(text: str) -> str:
 
 
 def _complaints(text: str) -> List[str]:
+    has = lambda words, clause: re.search(rf"\b(?:{words})\b", clause, flags=re.I)
     found = []
     for sentence in _sentences(text):
-        match = re.search(rf"\b(?:{COMPLAINT_CUES})\b[:,]?\s*(.+)", sentence, flags=re.I)
-        if match and re.search(
-            r"slow|wait|line|nois|loud|crowd|park|pric|expens|small|limited|cramped|brusque|rude|"
-            r"inconsisten|sell out|sold out|reserv|dated|tight|long|bland|greasy|salty|dim|dark|busy|"
-            r"hard|difficult|steep|uneven|lack|cash|closed|hectic|rush|service",
-            match.group(1), flags=re.I,
-        ):
-            found.append(_clean(match.group(1)))
-    return found[:4]
+        grumbling = False
+        for clause in re.split(r"[,;:]\s+|\s+(?=(?:but|though|although|yet)\b)", sentence):
+            grumbling = grumbling or bool(has(GRUMBLE_AHEAD, clause))
+            mild = (grumbling or has(MILDLY_PUT, clause)) and has(COULD_BE_BETTER, clause)
+            if mild or has(PLAINLY_BAD, clause):
+                opener = rf"^(?:{GRUMBLE_AHEAD}|and|while|but|though|although|yet)\b[,:]?\s*"
+                found.append(_clean(re.sub(opener, "", clause.strip(), flags=re.I)))
+    return [c for c in found if 0 < len(c.split()) <= 16][:4]  # longer ones are introductions
 
 
 def read_without_ai(description: str) -> Restaurant:

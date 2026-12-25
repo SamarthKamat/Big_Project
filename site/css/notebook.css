@@ -1,5 +1,4 @@
 /* The lab notebooks, shown as ordinary pages. */
-.page-head .buttons { margin-top: 22px; }
 .page-head .button.quiet { color: #fff; }
 .notebook-frame { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 0 clamp(28px, 4vw, 64px); padding: clamp(28px, 4vw, 56px) var(--side); align-items: start; }
 .contents { position: sticky; top: 24px; font-size: .98rem; line-height: 1.4; }

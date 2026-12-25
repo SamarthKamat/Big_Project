@@ -28,6 +28,10 @@ from connoisseur.evidence import check_card, count_statuses, findings_to_dict  #
 from scripts.prepare_map import to_map  # noqa: E402
 
 DATA, SITE = ROOT / "data", ROOT / "site"
+REPOSITORY = "https://github.com/SamarthKamat/Big_Project"
+BRANCH = "claude/gifted-clarke-hk5a1l"  # where the finished work is; change to "main" after merging
+CODE = REPOSITORY if BRANCH == "main" else f"{REPOSITORY}/tree/{BRANCH}"
+CLONE = f"git clone {'' if BRANCH == 'main' else f'-b {BRANCH} '}{REPOSITORY}"
 FIELDS = ("name", "location", "type", "food_style", "rating", "price_range",
           "signatures", "vibe", "environment", "shortcomings")
 AREAS = (  # name, west, south, east, north; the first match wins
@@ -67,7 +71,11 @@ def restaurants_for_site(cards: list, log: dict, places: dict) -> tuple:
     corrected = defaultdict(list)
     for fix in log["number_fixes"]:
         corrected[1000000 + fix["restaurant"]].append(
-            {"field": fix["field"], "ai": fix["ai_wrote"], "text": fix["text_says"]})
+            {"field": fix["field"], "ai": fix["ai_wrote"]})
+    for look in log["second_looks"]:
+        if look["accepted"]:
+            corrected[1000000 + look["restaurant"]].append(
+                {"field": look["field"], "ai": look["ai_wrote"], "again": True})
     neighbours, statuses, rows = defaultdict(int), Counter(), []
     for card, text in zip(cards, paragraphs()):
         facts = {field: card[field] for field in FIELDS}
@@ -183,10 +191,13 @@ def fill_pages(restaurants: list, statuses: Counter, log: dict, recipes: list) -
     share = {s: 100 * statuses[s] / facts for s in ("exact", "reworded", "missing")}
     rounded = {s: f"{v:.0f}%" if v >= 1 else "under 1%" for s, v in share.items()}
     run = load("run_notes.json")
+    looks = log["second_looks"]
     stats = {
         "valid_first_time": len(restaurants) - len({r["restaurant"] for r in log["repairs"]}),
         "numbers_corrected": len(log["number_fixes"]),
         "restaurants_corrected": len({f["restaurant"] for f in log["number_fixes"]}),
+        "entries_sent_back": len(looks), "entries_put_right": sum(look["accepted"] for look in looks),
+        "examples_copied": sum(look["ai_wrote"] == "upscale steakhouse" for look in looks),
         "facts_total": f"{facts:,}", "minutes_lab_1": run["minutes_lab_1"], "minutes_lab_2": run["minutes_lab_2"],
         "exact_share": rounded["exact"], "reworded_share": rounded["reworded"], "missing_share": rounded["missing"],
         "tests": unittest.defaultTestLoader.discover(str(ROOT / "tests"), top_level_dir=str(ROOT)).countTestCases(),
@@ -209,6 +220,8 @@ def fill_pages(restaurants: list, statuses: Counter, log: dict, recipes: list) -
             html = re.sub(rf'data-stat-width="{name}"(?: style="[^"]*")?', f'data-stat-width="{name}" style="flex:{value:.2f}"', html)
         label = f'Word for word in the text {rounded["exact"]}, in other words {rounded["reworded"]}, not found {rounded["missing"]}'
         html = re.sub(r'aria-label="[^"]*"( data-stat-label="facts_label")', lambda m: f'aria-label="{label}"{m[1]}', html)
+        html = re.sub(rf'href="{REPOSITORY}[^"]*"', f'href="{CODE}"', html)
+        html = re.sub(r"git clone .*", CLONE, html)
         page.write_text(html, encoding="utf-8")
     print("  pages filled in:", stats)
 
@@ -246,6 +259,7 @@ def main() -> None:
         shutil.copy(DATA / name, SITE / "files" / name)
     fill_pages(restaurants, statuses, log, recipes)
     print("Facts checked:", dict(statuses), "| numbers corrected:", len(log["number_fixes"]),
+          "| entries sent back:", len(log["second_looks"]),
           "| forms repaired:", len({r["restaurant"] for r in log["repairs"]}))
     print("Areas:", dict(Counter(r["area"] for r in restaurants)))
     if photos:

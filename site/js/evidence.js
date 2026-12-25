@@ -35,6 +35,7 @@ export function asText(field, value) {
 
 function noteFor(field, label, findings, corrected) {
   const fix = corrected.find((c) => c.field === field);
+  if (fix?.again) return `The AI first wrote "${asText(field, fix.ai)}", which is not in the text. It was sent back to read again.`;
   if (fix) return `The AI wrote ${asText(field, fix.ai)}. The fact-checker corrected it from the text.`;
   if ((findings[field] ?? []).some(([status]) => status === "missing")) return "Not found in the text, so worth a second look.";
   return "";

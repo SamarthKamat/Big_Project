@@ -16,6 +16,8 @@ from nbconvert import HTMLExporter
 from nbconvert.preprocessors import CoalesceStreamsPreprocessor
 from PIL import Image
 
+from scripts.build_site_data import BRANCH, REPOSITORY
+
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 PAGES = [
@@ -72,7 +74,7 @@ def page(name: str, file: str, title: str, lead: str) -> str:
 <section class="band page-head sea">
   <h1>{escape(title)}</h1>
   <p class="lead">{escape(lead)}</p>
-  <p class="buttons"><a class="button quiet" href="https://github.com/SamarthKamat/Big_Project/blob/main/notebooks/{file}">See it on GitHub</a></p>
+  <p class="buttons"><a class="button quiet" href="{REPOSITORY}/blob/{BRANCH}/notebooks/{file}">See it on GitHub</a></p>
 </section>
 <div class="notebook-frame">
   <nav class="contents" aria-label="In this notebook"><h2>In this notebook</h2><ol>{contents}</ol></nav>

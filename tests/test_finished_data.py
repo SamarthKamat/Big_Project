@@ -36,6 +36,12 @@ class TestRestaurants(unittest.TestCase):
             self.assertEqual(record["rating"], float(re.search(r"(\d(?:\.\d+)?)/5", paragraph)[1]), record["name"])
             self.assertEqual(record["price_range"], len(re.search(r"Price range: (\$+)", paragraph)[1]), record["name"])
 
+    def test_no_example_from_the_brief_was_copied(self):
+        for record, paragraph in zip(self.records, self.paragraphs):
+            for example in ("upscale steakhouse", "open-air dining near the pier"):
+                if example in f'{record["type"]} {record["environment"]}' and record["name"] != "Mar de Cortez":
+                    self.assertIn(example, paragraph.replace("**", ""), record["name"])
+
     def test_every_name_appears_in_its_own_paragraph(self):
         simple = lambda s: re.sub(r"\W+", " ", s.replace("’", "'")).lower().strip()
         for record, paragraph in zip(self.records, self.paragraphs):

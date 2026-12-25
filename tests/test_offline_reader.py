@@ -44,5 +44,23 @@ class TestOfflineReader(unittest.TestCase):
             self.assertTrue(read_without_ai(text).name)
 
 
+class ComplaintTests(unittest.TestCase):
+    def test_complaints_are_found_however_they_are_worded(self):
+        start = "Harbor Hut in Ventura is a friendly seafood shack known for its fish tacos. "
+        for sentence, complaint in {
+            "The line at lunch is painfully slow.": "line at lunch is painfully slow",
+            "The patio is lovely, but parking is a nightmare.": "parking is a nightmare",
+            "However, tables are cramped and noisy.": "tables are cramped and noisy",
+            "The only downside is the small portions.": "small portions",
+            "While the music can get a bit loud on weekends, the staff is kind.": "music can get a bit loud on weekends",
+        }.items():
+            self.assertEqual(read_without_ai(start + sentence).shortcomings, [complaint])
+
+    def test_praise_is_not_a_complaint(self):
+        praise = ("Harbor Hut in Ventura is a small seafood shack with a big heart. Prices are fair, the wait is worth it, "
+                  "and it isn't fancy, but the fish is as fresh as it gets.")
+        self.assertEqual(read_without_ai(praise).shortcomings, [])
+
+
 if __name__ == "__main__":
     unittest.main()

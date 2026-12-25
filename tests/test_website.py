@@ -58,6 +58,7 @@ class TestWebsite(unittest.TestCase):
         said = dict(re.findall(r'data-stat="([a-z_0-9]+)">([^<]*)', home))
         self.assertEqual(int(said["restaurants_corrected"]), len({f["restaurant"] for f in log["number_fixes"]}))
         self.assertEqual(int(said["valid_first_time"]), 210 - len({r["restaurant"] for r in log["repairs"]}))
+        self.assertEqual(int(said["examples_copied"]), sum(x["ai_wrote"] == "upscale steakhouse" for x in log["second_looks"]))
 
 
 if __name__ == "__main__":
