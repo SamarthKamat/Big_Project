@@ -154,3 +154,20 @@ mark.two { background-image: linear-gradient(var(--c) 50%, var(--c2) 50%); }
 .city.spare { display: none; }
 .tip { position: absolute; left: 0; top: 0; background: var(--ink); color: #fff; border-radius: 6px; padding: 8px 12px; font-size: .92rem; line-height: 1.4; pointer-events: none; max-width: 240px; z-index: 2; }
 .tip b { display: block; }
+
+/* on paper: black on white, no menus, and every folded answer opened */
+@media print {
+  @page { margin: 15mm; }
+  * { color: #000 !important; }
+  html, body, .sea, .deep, .foam, .top, .foot { background: none; }
+  body { font-size: 11pt; line-height: 1.45; }
+  h1 { font-size: 24pt; } h2 { font-size: 17pt; } h3 { font-size: 12.5pt; }
+  h1, h2, h3 { break-after: avoid; }
+  p, li, figure, details, .sheet { break-inside: avoid; }
+  .top nav, .skip, .buttons { display: none; }
+  .band, .top, .foot { padding: 0 0 7mm; }
+  .foot { display: block; font-size: 9pt; } .foot > * + * { display: none; }
+  .lifted { box-shadow: none; }
+  .sheet { border: 1px solid #999; padding: 6mm; }
+  details::details-content { content-visibility: visible; block-size: auto; }
+}

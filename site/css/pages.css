@@ -165,3 +165,9 @@ textarea.sheet { width: 100%; border: 0; border-top: 6px solid var(--margin-red)
 .tech h3 { margin: 0 0 12px; } .tech pre + h3 { margin-top: 28px; }
 .tech .screen { margin: 0; background: #0b1f2c; color: #d9f2e5; font: .92rem/1.7 var(--typed); padding: 20px; overflow-x: auto; }
 @media (max-width: 900px) { .labs { grid-template-columns: 1fr; } .labs article { grid-row: auto; display: grid; grid-template-rows: none; } .tech { grid-template-columns: 1fr; } }
+@media print {
+  .jump { display: none; }
+  .labs, .labs article { display: block; margin-top: 4mm; } .labs article { break-inside: avoid; }
+  .shot img { width: 100mm; border: 1px solid #999; box-shadow: none; }
+  .tech { grid-template-columns: 1fr; } .tech .screen { background: none; color: #000; padding: 0; white-space: pre-wrap; }
+}
