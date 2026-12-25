@@ -27,6 +27,9 @@ FILLER = set(
     "a an and are as at be but by for from has have in is it its of on or that the their there "
     "this to very was were which while who with your you".split()
 )
+SAYS_NOTHING = re.compile(  # "the text does not say" is an honest answer, not a fact to look for
+    r"(?:not|none) (?:specified|described|mentioned|stated|given|provided|available)|unnamed restaurant|unknown|n/?a|none", re.I
+)
 REWORDED_THRESHOLD = 0.6
 
 
@@ -59,7 +62,7 @@ def _tokens(text: str) -> List[Tuple[str, int, int]]:
 def find_phrase(paragraph: str, phrase: str) -> Finding:
     """Look for a phrase in the paragraph, first word for word, then loosely."""
     source, wanted = _tokens(paragraph), [t for t, _, _ in _tokens(phrase)]
-    if not wanted:
+    if not wanted or SAYS_NOTHING.fullmatch(phrase.strip()):
         return Finding("blank")
 
     words = [t for t, _, _ in source]

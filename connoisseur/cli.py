@@ -17,6 +17,7 @@ from typing import Callable, List, Optional
 from pydantic import ValidationError
 
 from .entry import NewEntry, StructuringError, new_data_entry_process
+from .evidence import SAYS_NOTHING
 from .schema import FIELD_LABELS, LIST_FIELDS, OPTIONAL_FIELDS, explain_problems
 from .store import DatabaseError, RestaurantDatabase
 
@@ -258,7 +259,7 @@ class RestaurantManager:
 
     @staticmethod
     def _as_text(field: str, value) -> str:
-        if value is None or value == []:
+        if value is None or value == [] or isinstance(value, str) and SAYS_NOTHING.fullmatch(value):
             return "none" if field in LIST_FIELDS else "not mentioned"
         if field == "price_range":
             return dollars(value)

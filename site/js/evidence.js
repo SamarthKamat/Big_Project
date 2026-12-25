@@ -25,9 +25,11 @@ export function highlight(text, findings) {
   });
 }
 
+const SAYS_NOTHING = /^((not|none) (specified|described|mentioned|stated|given|provided|available)|unnamed restaurant|unknown|n\/?a|none)?$/i;
+
 export function asText(field, value) {
   if (Array.isArray(value)) return value.length ? value.join(", ") : "none mentioned";
-  if (value === null || value === undefined || value === "") return "not mentioned";
+  if (SAYS_NOTHING.test(value ?? "")) return "not mentioned";
   if (field === "rating") return `${value} out of 5`;
   if (field === "price_range") return dollars(value);
   return String(value);

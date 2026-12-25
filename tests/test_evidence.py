@@ -43,6 +43,9 @@ class EvidenceTests(unittest.TestCase):
 
     def test_empty_boxes_have_nothing_to_check(self):
         self.assertEqual(find_phrase(PARAGRAPH, "").status, "blank")
+        for honest in ("not specified", "not described", "Not mentioned", "unknown", "N/A", "Unnamed restaurant"):
+            self.assertEqual(find_phrase(PARAGRAPH, honest).status, "blank", honest)
+        self.assertEqual(find_phrase(PARAGRAPH, "not a quiet place").status, "missing")
         self.assertEqual(find_rating(PARAGRAPH, None).status, "blank")
 
 

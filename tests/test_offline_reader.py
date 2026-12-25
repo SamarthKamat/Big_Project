@@ -71,12 +71,13 @@ class ComplaintTests(unittest.TestCase):
             "The patio is lovely, but parking is a nightmare.": "parking is a nightmare",
             "However, tables are cramped and noisy.": "tables are cramped and noisy",
             "The only downside is the small portions.": "small portions",
+            "It gets very crowded on Sundays.": "It gets very crowded on Sundays",
             "While the music can get a bit loud on weekends, the staff is kind.": "music can get a bit loud on weekends",
         }.items():
             self.assertEqual(read_without_ai(start + sentence).shortcomings, [complaint])
 
     def test_praise_is_not_a_complaint(self):
-        praise = ("Harbor Hut in Ventura is a small seafood shack with a big heart. Prices are fair, the wait is worth it, "
+        praise = ("Harbor Hut in Ventura is a very small seafood shack with a big heart. Prices are fair, the wait is worth it, "
                   "and it isn't fancy, but the fish is as fresh as it gets.")
         self.assertEqual(read_without_ai(praise).shortcomings, [])
 

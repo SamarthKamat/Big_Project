@@ -78,7 +78,7 @@ GRUMBLE_AHEAD = (  # after these words, even a mild remark is a complaint
     r"however|unfortunately|sadly|be warned|(?:the )?(?:only |one |main )?(?:downside|drawback|catch|issue|complaint|gripe)s?"
     r"(?:\s+(?:is|are|was)(?: that)?)?"
 )
-MILDLY_PUT = r"can (?:get|be|feel|become)|might|may|tends? to|a bit|a little|quite|rather|slightly|kinda|kind of|somewhat|pretty|always|expect"
+MILDLY_PUT = r"can (?:get|be|feel|become)|might|may|tends? to|a bit|a little|quite|rather|slightly|kinda|kind of|somewhat|pretty|always|expect|gets?|very|too"
 COULD_BE_BETTER = (
     r"slow|wait\w*|lines?|queues?|loud|crowd\w*|parking|prices?|pricey|expensive|small|limited|brusque|inconsistent|sells? out|"
     r"sold out|reserv\w+|dated|tight|salty|dim|dark|busy|hard|difficult|steep|uneven|lacks?|cash|closed|hectic|smoky|higher|"
@@ -287,7 +287,8 @@ def _complaints(text: str) -> List[str]:
         grumbling = False
         for clause in re.split(r"[,;:]\s+|\s+(?=(?:but|though|although|yet)\b)", sentence):
             grumbling = grumbling or bool(has(GRUMBLE_AHEAD, clause))
-            mild = (grumbling or has(MILDLY_PUT, clause)) and has(COULD_BE_BETTER, clause)
+            introduces = has(rf"is an? .*(?:{VENUES})", clause)  # "is a very small seafood shack" is no complaint
+            mild = (grumbling or has(MILDLY_PUT, clause)) and has(COULD_BE_BETTER, clause) and not introduces
             if mild or has(PLAINLY_BAD, clause):
                 opener = rf"^(?:{GRUMBLE_AHEAD}|and|while|but|though|although|yet)\b[,:]?\s*"
                 found.append(_clean(re.sub(opener, "", clause.strip(), flags=re.I)))
