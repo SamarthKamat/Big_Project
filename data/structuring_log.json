@@ -23,13 +23,6 @@
             "text_says": 2
         },
         {
-            "restaurant": 11,
-            "name": "The Emerald Garden",
-            "field": "price_range",
-            "ai_wrote": 3,
-            "text_says": 4
-        },
-        {
             "restaurant": 12,
             "name": "Salt & Sand",
             "field": "price_range",
@@ -42,13 +35,6 @@
             "field": "price_range",
             "ai_wrote": 3,
             "text_says": 4
-        },
-        {
-            "restaurant": 20,
-            "name": "The Copper Pot",
-            "field": "price_range",
-            "ai_wrote": 1,
-            "text_says": 2
         },
         {
             "restaurant": 23,
@@ -156,13 +142,6 @@
             "text_says": 4
         },
         {
-            "restaurant": 70,
-            "name": "Blue Bayou",
-            "field": "price_range",
-            "ai_wrote": 1,
-            "text_says": 2
-        },
-        {
             "restaurant": 72,
             "name": "The Rustic Crust",
             "field": "price_range",
@@ -214,6 +193,13 @@
         {
             "restaurant": 90,
             "name": "The Iron Kettle",
+            "field": "price_range",
+            "ai_wrote": 3,
+            "text_says": 4
+        },
+        {
+            "restaurant": 91,
+            "name": "The Glass House",
             "field": "price_range",
             "ai_wrote": 3,
             "text_says": 4
@@ -275,13 +261,6 @@
             "text_says": 2
         },
         {
-            "restaurant": 127,
-            "name": "Mission Bloom",
-            "field": "price_range",
-            "ai_wrote": 3,
-            "text_says": 4
-        },
-        {
             "restaurant": 131,
             "name": "The Velvet Olive",
             "field": "price_range",
@@ -291,13 +270,6 @@
         {
             "restaurant": 135,
             "name": "The Marble Arch",
-            "field": "price_range",
-            "ai_wrote": 1,
-            "text_says": 2
-        },
-        {
-            "restaurant": 140,
-            "name": "The Silent Pebble",
             "field": "price_range",
             "ai_wrote": 1,
             "text_says": 2
@@ -331,8 +303,8 @@
             "text_says": 2
         },
         {
-            "restaurant": 151,
-            "name": "The Silk Noodle",
+            "restaurant": 153,
+            "name": "The Glass Onion",
             "field": "price_range",
             "ai_wrote": 1,
             "text_says": 2
@@ -352,22 +324,8 @@
             "text_says": 2
         },
         {
-            "restaurant": 161,
-            "name": "The Gilded Rose",
-            "field": "price_range",
-            "ai_wrote": 3,
-            "text_says": 4
-        },
-        {
             "restaurant": 162,
             "name": "Taco de la Tierra",
-            "field": "price_range",
-            "ai_wrote": 3,
-            "text_says": 4
-        },
-        {
-            "restaurant": 165,
-            "name": "The Neon Noodle",
             "field": "price_range",
             "ai_wrote": 3,
             "text_says": 4
@@ -390,19 +348,12 @@
             "restaurant": 174,
             "name": "The Glass Harvest",
             "field": "price_range",
-            "ai_wrote": 4,
+            "ai_wrote": 3,
             "text_says": 2
         },
         {
             "restaurant": 175,
             "name": "Taco de la Tierra",
-            "field": "price_range",
-            "ai_wrote": 1,
-            "text_says": 2
-        },
-        {
-            "restaurant": 180,
-            "name": "The Silent Pebble",
             "field": "price_range",
             "ai_wrote": 1,
             "text_says": 2
@@ -420,13 +371,6 @@
             "field": "price_range",
             "ai_wrote": 3,
             "text_says": 4
-        },
-        {
-            "restaurant": 186,
-            "name": "The Neon Koi",
-            "field": "price_range",
-            "ai_wrote": 1,
-            "text_says": 2
         },
         {
             "restaurant": 188,
@@ -450,6 +394,20 @@
             "text_says": 2
         },
         {
+            "restaurant": 191,
+            "name": "The French Laundry",
+            "field": "price_range",
+            "ai_wrote": 3,
+            "text_says": 4
+        },
+        {
+            "restaurant": 192,
+            "name": "Jack's Grill",
+            "field": "price_range",
+            "ai_wrote": 3,
+            "text_says": 4
+        },
+        {
             "restaurant": 193,
             "name": "Peasant’s Feast",
             "field": "price_range",
@@ -466,6 +424,13 @@
         {
             "restaurant": 196,
             "name": "Paula's Pancake House",
+            "field": "price_range",
+            "ai_wrote": 3,
+            "text_says": 4
+        },
+        {
+            "restaurant": 199,
+            "name": "Workshop Kitchen + Bar",
             "field": "price_range",
             "ai_wrote": 3,
             "text_says": 4
@@ -497,6 +462,144 @@
             "field": "price_range",
             "ai_wrote": 3,
             "text_says": 4
+        }
+    ],
+    "second_looks": [
+        {
+            "restaurant": 5,
+            "name": "Pasta & Prose",
+            "field": "environment",
+            "ai_wrote": "a glamorous West Hollywood hotspot",
+            "second_answer": "a lively modern Italian trattoria in West Hollywood",
+            "accepted": true
+        },
+        {
+            "restaurant": 14,
+            "name": "The Velvet Lounge",
+            "field": "vibe",
+            "ai_wrote": "nostalgic, dim-lit, plush",
+            "second_answer": "sultry, old-Hollywood, nostalgic",
+            "accepted": true
+        },
+        {
+            "restaurant": 18,
+            "name": "The Obsidian Room",
+            "field": "environment",
+            "ai_wrote": "a secluded, artfully designed space in Downtown LA",
+            "second_answer": "a minimalist and dark-chic omakase bar in Downtown LA",
+            "accepted": true
+        },
+        {
+            "restaurant": 20,
+            "name": "The Copper Pot",
+            "field": "environment",
+            "ai_wrote": "an upscale dining room with sophisticated ambiance",
+            "second_answer": "a warm and sophisticated Modern Indian dining room",
+            "accepted": true
+        },
+        {
+            "restaurant": 55,
+            "name": "The Blue Agave",
+            "field": "type",
+            "ai_wrote": "upscale steakhouse",
+            "second_answer": "upscale Oaxacan-Fusion kitchen",
+            "accepted": true
+        },
+        {
+            "restaurant": 55,
+            "name": "The Blue Agave",
+            "field": "environment",
+            "ai_wrote": "a premier sun-drenched spot for open-air dining near the pier.",
+            "second_answer": "breezy and upscale, just steps from the sand",
+            "accepted": true
+        },
+        {
+            "restaurant": 60,
+            "name": "Taco Tradición",
+            "field": "environment",
+            "ai_wrote": "a lively and authentic Mexican taqueria",
+            "second_answer": "a vibrant and historic Mexican taqueria",
+            "accepted": true
+        },
+        {
+            "restaurant": 65,
+            "name": "The Cedar Room",
+            "field": "food_style",
+            "ai_wrote": "American steakhouse",
+            "second_answer": "American chophouse",
+            "accepted": true
+        },
+        {
+            "restaurant": 72,
+            "name": "The Rustic Crust",
+            "field": "food_style",
+            "ai_wrote": "Italian",
+            "second_answer": "Italian",
+            "accepted": false
+        },
+        {
+            "restaurant": 93,
+            "name": "The Copper Whisk",
+            "field": "food_style",
+            "ai_wrote": "American",
+            "second_answer": "American",
+            "accepted": false
+        },
+        {
+            "restaurant": 97,
+            "name": "The Wild Fig",
+            "field": "type",
+            "ai_wrote": "upscale steakhouse",
+            "second_answer": "upscale Middle Eastern dining room",
+            "accepted": true
+        },
+        {
+            "restaurant": 139,
+            "name": "The Blue Agave",
+            "field": "type",
+            "ai_wrote": "upscale steakhouse",
+            "second_answer": "upscale Mexican fine-dining",
+            "accepted": true
+        },
+        {
+            "restaurant": 163,
+            "name": "The Indigo Peak",
+            "field": "food_style",
+            "ai_wrote": "American grill",
+            "second_answer": "American grill",
+            "accepted": false
+        },
+        {
+            "restaurant": 171,
+            "name": "Indigo Palms",
+            "field": "food_style",
+            "ai_wrote": "American",
+            "second_answer": "American",
+            "accepted": false
+        },
+        {
+            "restaurant": 178,
+            "name": "The Blue Agave",
+            "field": "type",
+            "ai_wrote": "upscale steakhouse",
+            "second_answer": "upscale Mexican fine-dining",
+            "accepted": true
+        },
+        {
+            "restaurant": 180,
+            "name": "The Silent Pebble",
+            "field": "environment",
+            "ai_wrote": "a serene and minimalist space with ocean as the only decoration",
+            "second_answer": "a serene and minimalist space with ocean as the only decoration",
+            "accepted": false
+        },
+        {
+            "restaurant": 191,
+            "name": "The French Laundry",
+            "field": "type",
+            "ai_wrote": "upscale French restaurant",
+            "second_answer": "upscale French restaurant",
+            "accepted": false
         }
     ]
 }

@@ -219,7 +219,7 @@ def fill_pages(restaurants: list, statuses: Counter, log: dict, recipes: list) -
     """Write the numbers, the opening example and the footer into the pages."""
     facts = sum(statuses[s] for s in ("exact", "reworded", "missing"))
     share = {s: 100 * statuses[s] / facts for s in ("exact", "reworded", "missing")}
-    rounded = {s: f"{v:.0f}%" if v >= 1 else "under 1%" for s, v in share.items()}
+    rounded = {s: f"{v:.0f}%" if v >= 0.5 else "under 1%" for s, v in share.items()}
     run = load("run_notes.json")
     looks = log["second_looks"]
     stats = {
