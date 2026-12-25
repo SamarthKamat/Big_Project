@@ -28,8 +28,8 @@ function show() {
   const found = words.length ? [...seen, ...written.filter((r) => !seen.includes(r))] : recipes;
   $$("#ideas button").forEach((b) => b.setAttribute("aria-pressed", String(b.textContent === box.value)));
   tally.replaceChildren(...(words.length
-    ? [h("span", {}, h("b", {}, seen.length), `found by what the photo shows`), h("span", {}, h("b", {}, written.length), "found by the recipe text alone")]
-    : [h("span", {}, h("b", {}, recipes.length), "dishes, each described by the AI")]));
+    ? [h("span", {}, h("b", {}, seen.length), " found by what the photo shows"), h("span", {}, h("b", {}, written.length), " found by the recipe text alone")]
+    : [h("span", {}, h("b", {}, recipes.length), " dishes, each described by the AI")]));
   const shown = all ? found : found.slice(0, FIRST);
   more.hidden = shown.length === found.length;
   more.firstElementChild.textContent = `Show all ${found.length} dishes`;

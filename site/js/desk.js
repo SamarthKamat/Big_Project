@@ -105,7 +105,7 @@ function show() {
   $("#reset").disabled = !last;
   $("#copy-count").textContent = want ? `${plural(found.length, "restaurant")} found in your ${all.length}.` : `${plural(all.length, "restaurant")} in your copy${found.length > 8 ? ". The first 8 are shown" : ""}.`;
   $("#rows").replaceChildren(...found.slice(0, want ? 20 : 8).map(({ card }) => h("li", {},
-    h("div", {}, h("b", {}, card.name), touched.has(card.name) && h("span", { class: "tag" }, "changed by you"),
+    h("div", {}, h("b", {}, card.name), touched.has(card.name) && h("span", { class: "tag" }, " changed by you"),
       h("span", { class: "row-more" }, ["location", "rating", "price_range", "food_style"].map((field) => (field === "rating" && card.rating ? card.rating : asText(field, card[field]))).filter((fact) => fact !== "not mentioned").join(" · "))),
     h("button", { type: "button", class: "button quiet small-button", "aria-label": `Edit ${card.name}`, onclick: () => change(card) }, "Edit"),
     h("button", { type: "button", class: "button quiet small-button", "aria-label": `Delete ${card.name}`, onclick: () => remove(card) }, "Delete"))));
