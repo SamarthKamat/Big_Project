@@ -71,7 +71,7 @@ The notebooks use IBM's models by default, so nothing needs to be changed to run
 You need [Python](https://www.python.org/downloads/) 3.10 or newer.
 
 ```bash
-git clone -b claude/gifted-clarke-hk5a1l https://github.com/SamarthKamat/Big_Project
+git clone https://github.com/SamarthKamat/Big_Project
 cd Big_Project
 pip install -r requirements.txt
 ```

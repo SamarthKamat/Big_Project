@@ -30,7 +30,7 @@ from scripts.prepare_map import to_map  # noqa: E402
 DATA, SITE = ROOT / "data", ROOT / "site"
 ADDRESS = "https://connoisseur-companion-n14n.onrender.com"
 REPOSITORY = "https://github.com/SamarthKamat/Big_Project"
-BRANCH = "claude/gifted-clarke-hk5a1l"  # where the finished work is; change to "main" after merging
+BRANCH = "main"  # where the finished work is; every link to GitHub follows this
 CODE = REPOSITORY if BRANCH == "main" else f"{REPOSITORY}/tree/{BRANCH}"
 CLONE = f"git clone {'' if BRANCH == 'main' else f'-b {BRANCH} '}{REPOSITORY}"
 FIELDS = ("name", "location", "type", "food_style", "rating", "price_range",
