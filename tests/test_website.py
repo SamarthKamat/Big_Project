@@ -29,6 +29,13 @@ class TestWebsite(unittest.TestCase):
                 if spot and target.suffix == ".html" and not spot.isdigit():
                     self.assertIn(f'id="{spot}"', target.read_text("utf-8"), f"{page.name} points to {address}")
 
+    def test_every_prepared_part_is_filled_in(self):
+        for page in PAGES:
+            parts = re.findall(r"<!-- (\w+):start -->(.*?)<!-- \1:end -->", page.read_text("utf-8"), flags=re.S)
+            self.assertTrue(parts, page.name)
+            for name, content in parts:
+                self.assertGreater(len(content.strip()), 100, f"{page.name}: the part {name!r} is empty")
+
     def test_cards_match_the_data(self):
         shown = load(SITE / "data" / "restaurants.json")
         records = load(ROOT / "data" / "structured_restaurant_data.json")

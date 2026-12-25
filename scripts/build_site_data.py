@@ -188,6 +188,8 @@ def words_only_in(caption: str, recipe: dict) -> str:
 
 def with_preview(html: str, page: str) -> str:
     """What a chat or social network shows when someone shares the page."""
+    if "<!-- preview:start -->" not in html:
+        return html
     title = re.search(r"<title>(.*?)</title>", html)[1]
     text = re.search(r'<meta name="description" content="([^"]*)"', html)[1]
     tags = f'''<meta property="og:type" content="website">
