@@ -46,15 +46,10 @@ export function indexCard({ card, findings = {}, corrected = [], top = [] }) {
     h("p", { class: "card-top" }, ...top.map((t) => h("span", {}, t))),
     h("dl", {}, FIELDS.map(([field, label]) => {
       const text = asText(field, card[field]), note = noteFor(field, label, findings, corrected);
-      const empty = /^(not|none) mentioned$/.test(text);
-      const row = h("div", { "data-f": field, class: spansOf(findings[field]).length && "pick" },
-        h("dt", {}, label), h("dd", { class: empty && "empty" }, text, note && h("span", { class: "note" }, note)));
-      if (row.classList.contains("pick")) {
-        row.tabIndex = 0;
-        row.setAttribute("role", "button");
-        row.setAttribute("aria-label", `${label}: ${text}. Show where this was found.`);
-      }
-      return row;
+      const empty = /^(not|none) mentioned$/.test(text), found = spansOf(findings[field]).length > 0;
+      return h("div", { "data-f": field, class: found && "pick" },
+        h("dt", {}, label), h("dd", { class: empty && "empty" },
+          found ? h("button", { type: "button", "aria-pressed": "false" }, text) : text, note && h("span", { class: "note" }, note)));
     })));
 }
 
@@ -65,16 +60,16 @@ export function linkCardToText(root) {
     root.classList.toggle("picking", Boolean(field));
     if (field) root.style.setProperty("--picked", `var(--${field})`);
     for (const mark of $$("mark", root)) mark.classList.toggle("on", Boolean(field) && mark.dataset.all.split(" ").includes(field));
-    for (const row of $$("dl > div", root)) row.classList.toggle("picked", row.dataset.f === field);
+    for (const row of $$("dl > div", root)) {
+      row.classList.toggle("picked", row.dataset.f === field);
+      row.querySelector("button")?.setAttribute("aria-pressed", String(row.dataset.f === locked));
+    }
   };
   const rowOf = (event) => event.target.closest?.("dl > div.pick");
   const toggle = (row) => { locked = locked === row.dataset.f ? null : row.dataset.f; show(locked); };
   root.addEventListener("pointerover", (e) => e.pointerType === "mouse" && show(rowOf(e)?.dataset.f ?? locked));
   root.addEventListener("pointerleave", () => show(locked));
   root.addEventListener("click", (e) => rowOf(e) && toggle(rowOf(e)));
-  root.addEventListener("keydown", (e) => {
-    if (rowOf(e) && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggle(rowOf(e)); }
-  });
 }
 
 export function evidenceView({ text, card, findings, corrected, top }) {

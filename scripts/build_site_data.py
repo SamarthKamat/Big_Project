@@ -161,11 +161,11 @@ def opening_example(r: dict) -> str:
     for field in FIELDS:
         text = escape(shown(field, r["card"][field]))
         attributes = f'data-f="{field}"' + (
-            f' class="pick" tabindex="0" role="button" aria-label="{LABELS[field]}: {text}. Show where this was found." style="--i:{turn[field]}"'
-            if field in turn else f' style="--i:{len(spans)}"')
+            f' class="pick" style="--i:{turn[field]}"' if field in turn else f' style="--i:{len(spans)}"')
+        value = f'<button type="button" aria-pressed="false">{text}</button>' if field in turn else text
         note = f'<span class="note">The AI wrote {shown(field, fixed[field]["ai"])}. Corrected.</span>' if field in fixed else ""
         empty = ' class="empty"' if text.endswith("mentioned") else ""
-        rows.append(f"<div {attributes}><dt>{LABELS[field]}</dt><dd{empty}>{text}{note}</dd></div>")
+        rows.append(f"<div {attributes}><dt>{LABELS[field]}</dt><dd{empty}>{value}{note}</dd></div>")
     return (f'<p class="sheet lifted">{"".join(pieces)}</p>\n    <div class="index-card lifted">'
             f'<p class="card-top"><span>Card {r["id"]}</span><span>{r["area"]}</span></p>\n      <dl>'
             + "\n      ".join(rows) + "</dl></div>")

@@ -103,6 +103,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .index-card dd { font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
 .index-card dd.empty { font-weight: 400; color: var(--soft); }
 .index-card dl > div.pick { cursor: pointer; }
+.index-card dd button { display: block; width: 100%; padding: 0; border: 0; background: none; font: inherit; text-align: start; cursor: pointer; outline: none; }
+.index-card dl > div:has(button:focus-visible) { outline: 3px solid var(--poppy); outline-offset: -3px; }
 .index-card dl > div.pick:hover, .index-card dl > div.picked { background: color-mix(in srgb, var(--c) 28%, #fff); }
 .index-card .note { display: block; font-weight: 400; font-size: .88rem; color: var(--poppy-dark); }
 .stars { letter-spacing: .02em; }

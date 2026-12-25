@@ -8,7 +8,7 @@ browser, on any phone.   Run after the notebooks:   python -m scripts.build_note
 import base64
 import io
 import re
-from html import escape
+from html import escape, unescape
 from pathlib import Path
 
 import nbformat
@@ -48,12 +48,23 @@ def move_pictures_out(html: str, name: str) -> str:
     return re.sub(r'src="data:image/(?:png|jpeg);base64,([^"]+)"', move, html)
 
 
+def long_results_by_keyboard(html: str) -> str:
+    """Long results scroll inside their box, so people without a mouse must be able to reach the box."""
+    first, *results = html.split('<div class="output_area">')
+    for i, result in enumerate(results):
+        text = re.sub(r"<[^>]+>", "", result.split("</pre>")[0])
+        lines_on_a_phone = sum(1 + len(line) // 30 for line in unescape(text).splitlines())
+        reachable = ' tabindex="0" role="group" aria-label="Result"' if lines_on_a_phone > 15 else ""
+        results[i] = f'<div class="output_area"{reachable}>{result}'
+    return first + "".join(results)
+
+
 def page(name: str, file: str, title: str, lead: str) -> str:
     notebook = nbformat.read(ROOT / "notebooks" / file, 4)
     notebook, _ = CoalesceStreamsPreprocessor().preprocess(notebook, {})  # one box per result
     exporter = HTMLExporter(template_name="basic", exclude_input_prompt=True, exclude_output_prompt=True)
     body, _ = exporter.from_notebook_node(notebook)
-    body = move_pictures_out(body, name)
+    body = long_results_by_keyboard(move_pictures_out(body, name))
     body = re.sub(r'<a class="anchor-link"[^>]*>.*?</a>', "", body)
     body = re.sub(r"<(/?)h1\b", r"<\1h2", body)  # the page has its own main title
     address = f"notebooks/{name}.html"
