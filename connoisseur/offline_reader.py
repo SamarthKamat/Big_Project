@@ -20,11 +20,11 @@ VENUES = (
     "soup bar|izakaya|omakase|cantina|rotisserie|crab shack|seafood shack|shack|grill|grille|tearoom|tea room|"
     "tea house|teahouse|dim sum house|dim sum parlor|barbecue joint|burger joint|joint|eatery|canteen|cafeteria|"
     "supper club|speakeasy|lounge|parlor|parlour|market|restaurant|kitchen|tasting room|dining room|beer hall|"
-    "beer garden|counter|stand|stall|truck|loft|boutique|establishment|hotspot|hideaway|institution|house|"
+    "beer garden|dhaba|tiffin room|counter|stand|stall|truck|loft|boutique|establishment|hotspot|hideaway|institution|house|"
     "pit|hall|room|den|haven|sanctuary|retreat|staple|bar|spot|place"
 )
 MANNERS = (
-    "casual|upscale|cozy|elegant|rustic|modern|contemporary|intimate|family-run|family-owned|"
+    "casual|upscale|cozy|cosy|elegant|rustic|modern|contemporary|intimate|family-run|family-owned|"
     "family-friendly|fine-dining|fine dining|high-end|fast-casual|hip|trendy|classic|historic|vintage|"
     "retro|sleek|chic|lively|quaint|refined|romantic|neighborhood|beachfront|waterfront|rooftop|cheerful|"
     "roadside|open-air|sophisticated|minimalist|bustling|laid-back|old-school|artisanal|white-tablecloth"
@@ -41,14 +41,33 @@ CUISINES = (
     "Himalayan|Levantine|Latin|Iberian|Bavarian|Alpine|Californian-Mexican|Dim Sum|Sushi|Ramen|Pizza|BBQ|"
     "Brunch|Breakfast|Bakery|Steak|Oyster|Noodle|Tapas|Fried Chicken|Burger"
 )
+MOODS = (
+    "cozy|cosy|romantic|intimate|lively|quiet|peaceful|relaxed|laid-back|cheerful|charming|buzzing|bustling|elegant|"
+    "rustic|casual|trendy|homely|homey|welcoming|calm|festive|old-school|family-friendly"
+)
+PRAISE = (
+    r"great|good|amazing|delicious|fantastic|incredible|excellent|best|superb|wonderful|lovely|awesome|tasty|perfect|"
+    r"heavenly|divine|outstanding|unbeatable|fluffy|crispy|to die for|out of this world|the stars?|a must|must-tr(?:y|ies)"
+)
+BELONG_TOGETHER = (  # dishes with an "and" inside
+    r"(?:mac|macaroni|ham|steak|surf|fish|bangers|biscuits|chicken|shrimp|rice|beans|cookies|sweet|salt|bread|half|"
+    r"sausage|oil|lox|eggs|pork|peanut butter|franks) and (?:cheese|eggs|turf|chips|mash|gravy|waffles|grits|beans|rice|"
+    r"cream|sour|pepper|butter|half|peppers|vinegar|bagels|bacon|jelly|ale)"
+)
 SIGNATURE_CUES = (  # strongest hints first
     r"(?:best |well |widely )?known for|famous for|famed for|celebrated for|renowned for|loved for|beloved for|"
     r"acclaimed for|praised for|specializ(?:es|ing) in|signature (?:dish|dishes|items?|plates?) (?:include|are|is|like|such as)|"
-    r"signatures? (?:include|are|is)|specialt(?:y|ies) (?:include|are|is)|swear by|line up for|come for|return for|flock for",
+    r"signatures? (?:include|are|is)|specialt(?:y|ies) (?:include|are|is)|swear by|line up for|come for|return for|flock for|"
+    r"(?:people|everyone|locals|regulars|we|i|kids) loved? (?:the|their|its)",
     r"must-(?:try|order|have)s?(?: dishes?)?(?: include| are| is|:)?|don't miss|do not miss|"
     r"(?:standouts?|highlights?|favorites?|star of the menu) (?:include|are|is|like)|(?:be sure to |make sure to )?(?:try|order)|"
     r"go-to for|(?:the )?place for|excels? (?:at|in)|focus(?:es)? on|pairs|dishes? like|plates? of|bowls? of|menu of",
     r"serving|serves|features|featuring|boasts|offers|offering|delivers|delivering|with (?:its|their)",
+)
+NOT_A_DISH = (
+    r"environment|aesthetic|furniture|accents|lighting|experience|menu|service|rating|craft|commitment|selection|crowd|vibes?|"
+    r"staff|place|spot|point|time|prices?|value|food|morning|evening|night|day|weekend|sessions?|stream|lights?|people|"
+    r"everything|it|we|they|this|that|is|are|served|above|below|\d+"
 )
 DISH_ENDS = (  # words after which the dishes are over and something else begins
     r"[.;!?]|,?\s(?:while|but|though|although|where|which|that|served|serving|set|eaten|enjoyed|providing|offering|creating|"
@@ -59,7 +78,7 @@ GRUMBLE_AHEAD = (  # after these words, even a mild remark is a complaint
     r"however|unfortunately|sadly|be warned|(?:the )?(?:only |one |main )?(?:downside|drawback|catch|issue|complaint|gripe)s?"
     r"(?:\s+(?:is|are|was)(?: that)?)?"
 )
-MILDLY_PUT = r"can (?:get|be|feel|become)|might|may|tends? to|a bit|a little|quite|rather|slightly"
+MILDLY_PUT = r"can (?:get|be|feel|become)|might|may|tends? to|a bit|a little|quite|rather|slightly|kinda|kind of|somewhat|pretty|always|expect"
 COULD_BE_BETTER = (
     r"slow|wait\w*|lines?|queues?|loud|crowd\w*|parking|prices?|pricey|expensive|small|limited|brusque|inconsistent|sells? out|"
     r"sold out|reserv\w+|dated|tight|salty|dim|dark|busy|hard|difficult|steep|uneven|lacks?|cash|closed|hectic|smoky|higher|"
@@ -69,7 +88,8 @@ PLAINLY_BAD = (  # these are a complaint all by themselves
     r"painful(?:ly)?|too (?:loud|slow|small|salty|dark|crowded|expensive|hot|cold|sweet|long)|nightmare|headache|"
     r"rude|cramped|overpriced|disappoint\w*|terribl[ey]|awful\w*|horribl[ey]|bland|dirty|deafening|noisy|overcrowded|"
     r"long (?:waits?|lines?|queues?)|slow service|service (?:is|was) slow|no parking|understaffed|stale|soggy|greasy|undercooked|"
-    r"expensive night out"
+    r"expensive night out|always (?:crowded|packed|full)|cash only|no (?:ac|a/c|air conditioning|toilets?)|waited (?:\d+|an hour|forever|ages)|"
+    r"hard to (?:find|park)|pricey|cold and|(?:lines?|queues?|waits?) (?:is|are|was|were) (?:always |very |too |so |really )?long"
 )
 SETTING_WORDS = (
     r"patio|garden|courtyard|terrace|deck|rooftop|view|views|overlook\w*|dining room|interior|decor|"
@@ -78,7 +98,7 @@ SETTING_WORDS = (
     r"setting|tables?|walls?|windows?"
 )
 MOOD_WORDS = r"vibe|energy|atmosphere|ambiance|ambience|mood|feel|aura|charm|spirit"
-SMALL = "of|the|de|la|le|del|di|da|du|el|los|las|les|and|&|y|e|at|on|by|n'"
+SMALL = "of|the|de|la|le|del|di|da|do|dos|du|el|al|il|los|las|les|and|&|y|e|at|on|by|n'"
 OPENERS = set(
     "a an the in at on for from with if when while where nestled tucked located situated set perched "
     "hidden step head visit discover welcome experience there this these few just whether known famous "
@@ -88,12 +108,12 @@ OPENERS = set(
 
 
 def _sentences(text: str) -> List[str]:
-    return [s.strip() for s in re.split(r"(?<=[.!?])\s+(?=[A-Z\"“])", text) if s.strip()]
+    return [s.strip() for s in re.split(r"(?<=[.!?])(?<!\bSt\.)\s+(?=[A-Z\d$\"“])", text) if s.strip()]
 
 
 def _clean(phrase: str) -> str:
-    phrase = re.sub(r"^(?:and|or|the|a|an|its|their|our|both|with|like|such as)\s+", "", phrase.strip(" ,;:.-–—"), flags=re.I)
-    return phrase.strip(" ,;:.\"“”")
+    lead = r"^(?:\$+\s*)?(?:(?:and|or|the|an?(?! (?:bit|little)\b)|its|their|our|both|with|like|such as|best)\s+)+"
+    return re.sub(lead, "", phrase.strip(" ,;:.-–—"), flags=re.I).strip(" ,;:.\"“”!")
 
 
 def _rating(text: str) -> Optional[float]:
@@ -117,6 +137,16 @@ def _price(text: str) -> Optional[int]:
 
 
 def _name_and_location(text: str):
+    if not re.search(r"[A-Z]", text[:60]):  # typed without capitals: "joe's diner in new york has great burgers"
+        typed = re.match(r"(?:we |i )?(?:love |loved |visited |tried |went to |ate at )?(?:the )?([\w'’& ]{2,40}?) (?:in|at|near) "
+                         r"([a-z ]{3,25}?)(?=\s+(?:is|has|was|serves|offers|does|for)\b|[,.!]|$)", text)
+        if typed:
+            capitals = lambda words: " ".join(w[:1].upper() + w[1:] for w in words.split())
+            return capitals(typed.group(1)), capitals(typed.group(2))
+    town_first = re.match(r"([A-Z]\w+)['’]s\s+((?:Cafe|Café|Restaurant|Bar|Bistro|Hotel|Chez|The|La|Le|El|Casa)\s(?:[A-Z][\w'’-]+\s?)+)", text)
+    if town_first:  # "Mumbai's Cafe Madras"
+        return town_first.group(2).strip(), town_first.group(1)
+
     proper = re.compile(
         r"(?:[A-Z][\w'’&-]*|\d+\s+[A-Z][\w'’&-]*)(?:\s+(?:(?:" + SMALL + r"|\+)\s+)*(?:[A-Z0-9][\w'’&-]*|&))*"
     )
@@ -124,10 +154,13 @@ def _name_and_location(text: str):
     word = r"(?:St\.|[A-Z][\w'’-]+)"
     place = re.search(rf"\b(?:in|near|outside|from|of)\s+((?:the\s+)?{word}(?:\s+{word})*)", first)
     location = _clean(place.group(1)) if place else ""
+    if not place:  # "Blue Door Cafe, Seattle. Lovely view..."
+        address = re.match(rf"[^,.]{{3,40}},\s+({word}(?:\s+{word})*)\s*[.,!]", first)
+        location = address.group(1) if address else ""
 
     best, best_score = "", -1.0
     for match in proper.finditer(first):
-        words = match.group().split()
+        words = re.sub(r"^(?:(?:Dinner|Lunch|Breakfast|Brunch|Supper|Drinks) at|(?:Stopped|Dropped|Popped) by) ", "", match.group()).split()
         while words and words[0].lower().strip("'’") in OPENERS and not (words[0] == "The" and len(words) > 1):
             words.pop(0)
         name = _clean_name(" ".join(words), first[match.end():])
@@ -172,7 +205,7 @@ def _venue(text: str) -> str:
         return kind
     pattern = rf"\b((?:(?:{MANNERS})[\s,]+(?:and\s+)?)*(?:[\w'’-]+\s+)?(?:{VENUES}))\b"
     a_name = rf"^(?!(?:{CUISINES})\b)\S*[A-Z'’]\S*\s+(?=\S+$)"  # "Luna Bar" is a name, "Mexican cafe" is not
-    found = [re.sub(rf"{a_name}|^(?:a|an|the|my|our|this|that)\s+", "", m.group(1))
+    found = [re.sub(rf"{a_name}|^(?:(?:an?|the|my|our|this|that|favou?rite|best|great|good|nice|lovely)\s+)+", "", m.group(1))
              for m in re.finditer(pattern, text, flags=re.I)]
     if not found:
         return "restaurant"
@@ -194,16 +227,28 @@ def _cuisine(text: str) -> str:
 def _signatures(text: str) -> List[str]:
     text = re.sub(r"\b\d(?:\.\d+)?\s*/\s*5\b", "", text)
     for cues in SIGNATURE_CUES:
-        for match in re.finditer(rf"\b(?:{cues})\b", text, flags=re.I):
-            rest = re.split(DISH_ENDS, text[match.end() :], maxsplit=1, flags=re.I)[0]
-            parts = [_clean(p) for p in re.split(r",\s*(?:and\s+)?|\s+and\s+(?!\w+$)|\s+or\s+", rest)]
-            parts = [p for p in parts if 1 <= len(p.split()) <= 9 and len(p) > 3
-                     and not re.search(rf"\b(?:{MOOD_WORDS}|{SETTING_WORDS}|environment|aesthetic|furniture|accents|lighting|"
-                                       r"experience|menu|service|rating|craft|commitment|selection|crowd|vibes?)\b", p, flags=re.I)]
-            if parts:
-                return parts[:5]
-    praised = re.findall(r"\b(?:great|amazing|delicious|fantastic|incredible|excellent|best)\s+([a-z][\w'’-]+(?:\s+[\w'’-]+){0,2}?)(?=[,.!;]|\s+and\b|$)", text, flags=re.I)
-    return [_clean(p) for p in praised if not re.search(r"\b(?:staff|service|place|time|prices?|value|spot|food|view)\b", p, flags=re.I)][:5]
+        lists = [_dishes(text[match.end() :]) for match in re.finditer(rf"\b(?:{cues})\b", text, flags=re.I)]
+        if any(lists):
+            return max(lists, key=len)
+    # Nobody says "known for", so look for praise: "great burgers and fries", "the butter chicken is delicious"
+    found = []
+    for match in re.finditer(rf"\b(?i:{PRAISE})\s+(?=[a-z])(?!(?:but|and|or|for|at|with|in|to|as|on|if|when|the|it|too|enough|than)\b)", text):
+        found += _dishes(re.split(r",\s+(?:I|it|we|but|the)\b|\s+(?:in|at|near|from)\s|[$\d]", text[match.end() :])[0])
+    for match in re.finditer(rf"([^.,;!?]+?)\s+(?:at [A-Z][\w'’]+\s+)?(?:is|are|was|were)\s+(?:(?:so|really|very|just|absolutely|simply|the)\s+)?(?:{PRAISE})\b", text):
+        found += _dishes(re.sub(r"^.*\b(?:but|while|and the|and their)\s", "", match.group(1)))
+    return list(dict.fromkeys(found))[:5]
+
+
+def _dishes(rest: str) -> List[str]:
+    """The list of dishes at the start of a piece of text, one by one."""
+    rest = re.split(DISH_ENDS, re.sub(r"\s*[—–]\s*(?=served\b)", ", ", rest), maxsplit=1, flags=re.I)[0]
+    rest = re.sub(r"^\s*\w+[—–]", "", rest)  # "classics—creamed spinach, prime rib"
+    rest = re.sub(rf"\b{BELONG_TOGETHER}\b", lambda pair: pair.group().replace(" and ", "\0"), rest, flags=re.I)
+    last_and = r"\s+and\s+(?!\w+$)" if re.search(r"\b(?:with|in|of)\b", rest) else r"\s+and\s+"
+    parts = [_clean(p.replace("\0", " and ")) for p in re.split(rf",\s*(?:and\s+)?|{last_and}|\s+or\s+", rest)]
+    parts = [re.sub(r"^(?:great|good|amazing|delicious|fantastic|incredible|excellent|superb|wonderful|lovely|awesome|tasty)\s+", "", p) for p in parts]
+    return [p for p in parts if 1 <= len(p.split()) <= 9 and len(p) > 3
+            and not re.search(rf"(?<![\w-])(?:{MOOD_WORDS}|{SETTING_WORDS}|{NOT_A_DISH})(?![\w-])", p, flags=re.I)][:5]
 
 
 def _mood(text: str) -> Optional[str]:
@@ -214,7 +259,10 @@ def _mood(text: str) -> Optional[str]:
     before = re.search(rf"\b((?:[\w'’-]+,\s+)?(?:[\w'’-]+\s+and\s+)?[\w'’-]+)\s+(?:{MOOD_WORDS})\b", text, flags=re.I)
     phrase = after.group(1) if after else before.group(1) if before else ""
     phrase = re.sub(r"^(?:an?|the|its|their|with|for|of|that|this|and|communal|overall)\s+", "", _clean(phrase), flags=re.I)
-    return phrase if len(phrase) > 3 and phrase.lower() not in OPENERS else None
+    if len(phrase) > 3 and phrase.lower() not in OPENERS:
+        return phrase
+    word = re.search(rf"\b(?:{MOODS})\b(?! and\b)", text, flags=re.I)
+    return word.group().lower() if word else None
 
 
 def _setting(text: str) -> str:
@@ -227,8 +275,9 @@ def _setting(text: str) -> str:
     best = max(clauses, key=score, default="")
     if not score(best):
         return "not described"
+    best = re.sub(rf"^.*\b(?:{VENUES})(?:\s+(?:in|near|on)\s+[\w'’ -]+?)?\s+with\s+(?=(?:an?|the|its)\s)", "", best, flags=re.I)  # "a vegan cafe with a garden"
     trimmed = lead.sub("", _clean(best))
-    return (trimmed if len(trimmed.split()) > 1 else _clean(best))[:200]
+    return (trimmed or _clean(best))[:200]
 
 
 def _complaints(text: str) -> List[str]:
@@ -249,15 +298,17 @@ def read_without_ai(description: str) -> Restaurant:
     """Fill in a card using rules only. Boxes it cannot fill say so instead of guessing."""
     text = re.sub(r"\s+", " ", description or "").strip()
     name, location = _name_and_location(text)
+    about = text.replace(name, "It") if name else text  # "Harbor Grill" has no view of a harbor
+    food = _cuisine(about)
     return Restaurant(
         name=name or "Unnamed restaurant",
         location=location or "not specified",
         type=_venue(text),
-        food_style=_cuisine(text),
+        food_style=food if food != "not specified" else _cuisine(text),
         rating=_rating(text),
         price_range=_price(text),
         signatures=_signatures(text),
         vibe=_mood(text),
-        environment=_setting(text),
+        environment=_setting(about),
         shortcomings=_complaints(text),
     )

@@ -33,6 +33,25 @@ class TestOfflineReader(unittest.TestCase):
         self.assertEqual(card.signatures, ["burgers"])
         self.assertEqual(read_without_ai("There is a pizza place near my house called Tony's, cheap and good.").name, "Tony's")
 
+    def test_the_way_people_really_type(self):
+        for text, expected in {
+            "joe's diner in new york has great burgers and fries, 4.5/5, $$, kinda loud": dict(
+                name="Joe's Diner", location="New York", rating=4.5, price_range=2, signatures=["burgers", "fries"],
+                shortcomings=["kinda loud"]),
+            "Sharma's Dhaba on the highway near Jaipur. Amazing dal makhani, butter naan and lassi.": dict(
+                name="Sharma's Dhaba", location="Jaipur", type="dhaba", signatures=["dal makhani", "butter naan", "lassi"]),
+            "Dinner at The Ivy in London was wonderful. Very romantic, candle light. Pricey though, $$$$.": dict(
+                name="The Ivy", location="London", price_range=4, vibe="romantic", shortcomings=["Pricey"]),
+            "Blue Door Cafe, Seattle. Good coffee and mac and cheese. A little expensive. 4.2 stars": dict(
+                name="Blue Door Cafe", location="Seattle", rating=4.2, signatures=["coffee", "mac and cheese"],
+                shortcomings=["A little expensive"]),
+            "Stopped by Harbor Grill in San Diego. The fish tacos were amazing but the service was slow.": dict(
+                name="Harbor Grill", location="San Diego", signatures=["fish tacos"], environment="not described",
+                shortcomings=["service was slow"]),
+        }.items():
+            card = read_without_ai(text).model_dump()
+            self.assertEqual({box: card[box] for box in expected}, expected, text)
+
     def test_every_rating_and_price_in_the_course_file(self):
         for paragraph in COURSE_FILE.read_text("utf-8").replace("**", "").split("\n\n")[1:]:
             card = read_without_ai(paragraph)
@@ -40,7 +59,7 @@ class TestOfflineReader(unittest.TestCase):
             self.assertEqual(card.price_range, len(re.search(r"Price range: (\$+)", paragraph).group(1)), paragraph)
 
     def test_nonsense_does_not_crash(self):
-        for text in ("", "   ", "???", "$$$", "12345", "a" * 4000, "🍕🍕🍕"):
+        for text in ("", "   ", "???", "$$$", "12345", "a" * 4000, "best " * 800, "🍕🍕🍕"):
             self.assertTrue(read_without_ai(text).name)
 
 
