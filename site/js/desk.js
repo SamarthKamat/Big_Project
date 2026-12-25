@@ -1,4 +1,4 @@
-import { $, api, awake, dollars, h, plural } from "./common.js";
+import { $, $$, api, awake, dollars, h, plural } from "./common.js";
 import { asText, evidenceView, FIELDS } from "./evidence.js";
 import { matches } from "./questions.js";
 import { SAMPLES } from "./samples.js";
@@ -34,14 +34,45 @@ const warn = (text) => { $(".trouble", result)?.remove(); result.append(h("p", {
 
 /* -- are you sure? -------------------------------------------------------------------------------- */
 
-function confirmed(title, body, yes, danger = false) {
+const yesButton = $("#sure-yes");
+const settled = () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))); /* the page has been drawn anew */
+let onYes, busy = false;
+
+/* `work` is what a yes sets in motion, `place` is where the outcome can be read. */
+function ask(title, body, yes, work, { danger = false, say, place = $("#copy-count") } = {}) {
+  if (busy) return;
+  const pressed = document.activeElement;
   $("#sure-title").textContent = title;
   $("#sure-body").replaceChildren(...body);
-  $("#sure-yes").textContent = yes;
-  $("#sure-yes").classList.toggle("danger", danger);
-  sure.returnValue = "no";
+  yesButton.textContent = yes;
+  yesButton.classList.toggle("danger", danger);
+  onYes = async () => {
+    await guarded(work, say);
+    await settled();
+    place.scrollIntoView({ block: "nearest" });
+    sure.close();
+    if (!pressed.isConnected || pressed.disabled) place.focus({ preventScroll: true }); /* keyboards continue there */
+  };
   sure.showModal();
-  return new Promise((done) => sure.addEventListener("close", () => done(sure.returnValue === "yes"), { once: true }));
+}
+
+/* After a yes, the question stays open until the desk has answered. So nothing else can be pressed in between. */
+$("form", sure).addEventListener("submit", async (event) => {
+  if (!busy && event.submitter?.value !== "yes") return; /* Cancel closes the question */
+  event.preventDefault();
+  if (busy) return;
+  hold(true);
+  yesButton.textContent = "One moment";
+  const slow = setTimeout(() => { yesButton.textContent = "The desk is waking up. This can take a minute."; }, 3000);
+  await onYes();
+  clearTimeout(slow);
+  hold(false);
+});
+sure.addEventListener("cancel", (event) => { if (busy) event.preventDefault(); });
+
+function hold(on) {
+  busy = on;
+  for (const button of $$("button", sure)) button.setAttribute("aria-disabled", String(on));
 }
 
 /* -- describe, read, save ------------------------------------------------------------------------- */
@@ -79,14 +110,13 @@ function showCard(text, entry) {
   result.scrollIntoView({ block: "start" });
 }
 
-async function add(card) {
-  if (!await confirmed(`Add ${card.name}?`, [h("p", {}, "It will be saved in your practice copy of the guide.")], "Yes, add it")) return;
-  await guarded(async () => {
+function add(card) {
+  ask(`Add ${card.name}?`, [h("p", {}, "It will be saved in your practice copy of the guide.")], "Yes, add it", async () => {
     const answer = await api("desk/restaurants", { method: "POST", changes: true, body: { card, confirmed: true } });
     result.replaceChildren(h("p", { class: "done" }, h("b", {}, `${answer.saved.name} is in your guide.`), ` It got number ${answer.saved.itemId}. You can find it at the top of the list below.`));
     $("#find").value = "";
     take(answer);
-  }, warn);
+  }, { say: warn, place: result });
 }
 
 /* -- your copy ------------------------------------------------------------------------------------ */
@@ -118,28 +148,24 @@ async function change(card) {
   const lines = FIELDS.filter(([field]) => asText(field, card[field]) !== asText(field, next[field]));
   if (!lines.length) return;
   const list = h("ul", { class: "plain" }, lines.map(([field, name]) => h("li", {}, h("b", {}, `${name}: `), h("s", {}, asText(field, card[field])), ` ${asText(field, next[field])}`)));
-  if (await confirmed(`Change ${card.name}?`, [list], "Yes, change it")) {
-    await guarded(async () => take(await api(`desk/restaurants/${card.itemId}`, { method: "PUT", changes: true, body: { card: next, confirmed: true } })));
-  }
+  ask(`Change ${card.name}?`, [list], "Yes, change it",
+    async () => take(await api(`desk/restaurants/${card.itemId}`, { method: "PUT", changes: true, body: { card: next, confirmed: true } })));
 }
 
-async function remove(card) {
+function remove(card) {
   const body = [h("p", {}, `${card.location}, rated ${card.rating ?? "not yet"}. It disappears from your practice copy, and you can undo this.`)];
-  if (await confirmed(`Delete ${card.name}?`, body, "Yes, delete it", true)) {
-    await guarded(async () => take(await api(`desk/restaurants/${card.itemId}?confirmed=true`, { method: "DELETE", changes: true })));
-  }
+  ask(`Delete ${card.name}?`, body, "Yes, delete it",
+    async () => take(await api(`desk/restaurants/${card.itemId}?confirmed=true`, { method: "DELETE", changes: true })), { danger: true });
 }
 
-$("#undo").addEventListener("click", async () => {
+$("#undo").addEventListener("click", () => {
   const last = desk.changes.at(-1);
-  if (await confirmed("Take back the last change?", [h("p", {}, `You ${VERB[last.action]} ${last.name}.`)], "Yes, take it back")) {
-    await guarded(async () => take(await api("desk/undo", { method: "POST", changes: true, body: { confirmed: true } })));
-  }
+  ask("Take back the last change?", [h("p", {}, `You ${VERB[last.action]} ${last.name}.`)], "Yes, take it back",
+    async () => take(await api("desk/undo", { method: "POST", changes: true, body: { confirmed: true } })));
 });
-$("#reset").addEventListener("click", async () => {
-  if (await confirmed("Start over?", [h("p", {}, "All your changes are thrown away and you get a fresh copy of the 210 restaurants.")], "Yes, start over", true)) {
-    await guarded(async () => take(await api("desk/reset", { method: "POST" })));
-  }
+$("#reset").addEventListener("click", () => {
+  ask("Start over?", [h("p", {}, "All your changes are thrown away and you get a fresh copy of the 210 restaurants.")], "Yes, start over",
+    async () => take(await api("desk/reset", { method: "POST" })), { danger: true });
 });
 
 /* -- editing a card by hand ------------------------------------------------------------------------ */

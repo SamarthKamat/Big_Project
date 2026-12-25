@@ -47,7 +47,7 @@
     <textarea class="sheet lifted" id="words" rows="7" maxlength="4000" required></textarea>
     <p class="buttons"><button class="button" id="read" type="submit" disabled>Fill in the form</button></p>
   </form>
-  <div id="result" aria-live="polite"></div>
+  <div id="result" aria-live="polite" tabindex="-1"></div>
 </section>
 
 <section class="band foam" id="copy">
@@ -57,7 +57,7 @@
     <label>Find a restaurant <input class="field" type="search" id="find" placeholder="name, place or dish" autocomplete="off"></label>
     <p class="buttons"><button class="button small-button" id="undo" type="button" disabled>Undo the last change</button><button class="button quiet small-button" id="reset" type="button" disabled>Start over</button></p>
   </div>
-  <p class="copy-count" id="copy-count" aria-live="polite"></p>
+  <p class="copy-count" id="copy-count" aria-live="polite" tabindex="-1"></p>
   <ul class="rows" id="rows"></ul>
 </section>
 
