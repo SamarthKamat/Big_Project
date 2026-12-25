@@ -30,7 +30,8 @@
 .notebook .output_area { margin-top: 8px; padding: 14px 18px; background: #0b1f2c; color: #d9f2e5; border-radius: 8px; max-height: 480px; overflow: auto; }
 .notebook .output_area + .output_area { margin-top: 6px; }
 .notebook .output_area img { max-width: 100%; }
-.notebook .output_area:has(img) { max-height: none; }
+.notebook .output_area:has(img) { max-height: none; padding: 0; background: none; }
+.notebook img.square { width: min(100%, 520px); }
 .notebook .output_stderr pre { color: #ffd9a8; }
 /* the colours of the code */
 .notebook .k, .notebook .kn, .notebook .kc, .notebook .ow { color: #0a5c66; font-weight: 700; }

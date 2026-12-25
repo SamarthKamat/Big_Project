@@ -28,6 +28,11 @@ PAGES = [
     ("lab-3", "M1L3-Restaurant-Data-Management-UI.ipynb", "Lab 3: the front desk",
      "A menu for looking after the restaurant file: look up, add, edit and delete, always with a final question before anything changes."),
 ]
+WHAT_THE_PICTURES_SHOW = {  # in the order in which they appear, for people who cannot see them
+    "lab-2": ("The photo that belongs to the first recipe, a Margherita pizza",
+              "Three recipe photos, each with the AI's description printed underneath",
+              "The first photo from the diner's visits, a bright dining room full of plants"),
+}
 
 
 def move_pictures_out(html: str, name: str) -> str:
@@ -43,9 +48,12 @@ def move_pictures_out(html: str, name: str) -> str:
         picture.thumbnail((1400, 1400))
         file = folder / f"{name}-{count}.webp"
         picture.save(file, "WEBP", quality=80, method=6)
-        return f'src="notebooks/img/{file.name}" width="{picture.width}" height="{picture.height}" loading="lazy"'
+        shape = ' class="square"' if picture.height > 0.8 * picture.width else ""
+        known = WHAT_THE_PICTURES_SHOW.get(name, ())
+        shows = known[count - 1] if count <= len(known) else "The picture made by the step above"
+        return f'<img src="notebooks/img/{file.name}" alt="{escape(shows)}" width="{picture.width}" height="{picture.height}"{shape} loading="lazy">'
 
-    return re.sub(r'src="data:image/(?:png|jpeg);base64,([^"]+)"', move, html)
+    return re.sub(r'<img[^>]*?src="data:image/(?:png|jpeg);base64,([^"]+)"[^>]*>', move, html)
 
 
 def long_results_by_keyboard(html: str) -> str:
