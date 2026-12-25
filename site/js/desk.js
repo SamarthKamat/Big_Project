@@ -23,9 +23,14 @@ awake.then(async (health) => {
   await guarded(async () => take(await api("desk")));
 });
 
-async function guarded(work, place = $("#copy-count")) {
-  try { await work(); } catch (problem) { place.textContent = problem.message; }
+/* Do something with the desk. If it fails, say why, next to where the visitor is looking. */
+async function guarded(work, say = (text) => { $("#copy-count").textContent = text; }) {
+  try { await work(); } catch (problem) {
+    if (problem.woken) await api("desk").then(take, () => {}); /* it may have started with a fresh copy */
+    say(problem.message);
+  }
 }
+const warn = (text) => { $(".trouble", result)?.remove(); result.append(h("p", { class: "warning trouble" }, text)); };
 
 /* -- are you sure? -------------------------------------------------------------------------------- */
 
@@ -50,7 +55,7 @@ $("#describe").addEventListener("submit", async (event) => {
   if (!text) return;
   readButton.disabled = true;
   readButton.textContent = "Reading";
-  await guarded(async () => showCard(text, await api("read", { method: "POST", body: { description: text } })), result);
+  await guarded(async () => showCard(text, await api("read", { method: "POST", body: { description: text } })), (problem) => { result.replaceChildren(); warn(problem); });
   readButton.disabled = false;
   readButton.textContent = "Fill in the form";
 });
@@ -77,11 +82,11 @@ function showCard(text, entry) {
 async function add(card) {
   if (!await confirmed(`Add ${card.name}?`, [h("p", {}, "It will be saved in your practice copy of the guide.")], "Yes, add it")) return;
   await guarded(async () => {
-    const answer = await api("desk/restaurants", { method: "POST", body: { card, confirmed: true } });
+    const answer = await api("desk/restaurants", { method: "POST", changes: true, body: { card, confirmed: true } });
     result.replaceChildren(h("p", { class: "done" }, h("b", {}, `${answer.saved.name} is in your guide.`), ` It got number ${answer.saved.itemId}. You can find it at the top of the list below.`));
     $("#find").value = "";
     take(answer);
-  }, result);
+  }, warn);
 }
 
 /* -- your copy ------------------------------------------------------------------------------------ */
@@ -114,21 +119,21 @@ async function change(card) {
   if (!lines.length) return;
   const list = h("ul", { class: "plain" }, lines.map(([field, name]) => h("li", {}, h("b", {}, `${name}: `), h("s", {}, asText(field, card[field])), ` ${asText(field, next[field])}`)));
   if (await confirmed(`Change ${card.name}?`, [list], "Yes, change it")) {
-    await guarded(async () => take(await api(`desk/restaurants/${card.itemId}`, { method: "PUT", body: { card: next, confirmed: true } })));
+    await guarded(async () => take(await api(`desk/restaurants/${card.itemId}`, { method: "PUT", changes: true, body: { card: next, confirmed: true } })));
   }
 }
 
 async function remove(card) {
   const body = [h("p", {}, `${card.location}, rated ${card.rating ?? "not yet"}. It disappears from your practice copy, and you can undo this.`)];
   if (await confirmed(`Delete ${card.name}?`, body, "Yes, delete it", true)) {
-    await guarded(async () => take(await api(`desk/restaurants/${card.itemId}?confirmed=true`, { method: "DELETE" })));
+    await guarded(async () => take(await api(`desk/restaurants/${card.itemId}?confirmed=true`, { method: "DELETE", changes: true })));
   }
 }
 
 $("#undo").addEventListener("click", async () => {
   const last = desk.changes.at(-1);
   if (await confirmed("Take back the last change?", [h("p", {}, `You ${VERB[last.action]} ${last.name}.`)], "Yes, take it back")) {
-    await guarded(async () => take(await api("desk/undo", { method: "POST", body: { confirmed: true } })));
+    await guarded(async () => take(await api("desk/undo", { method: "POST", changes: true, body: { confirmed: true } })));
   }
 });
 $("#reset").addEventListener("click", async () => {

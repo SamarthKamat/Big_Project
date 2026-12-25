@@ -42,27 +42,41 @@ function visitorCode() {
   return code;
 }
 
-export async function api(path, { method = "GET", body, wait = 90000 } = {}) {
+/* The free server falls asleep when nobody uses it, and waking up can take a minute. Until then it may
+   not answer at all, or only with an error, so keep knocking for a while. */
+async function knock(patience) {
+  const start = Date.now();
+  for (let pause = 3000; Date.now() - start < patience; pause += 2000) {
+    const health = await fetch(`${base}/api/health`, { signal: AbortSignal.timeout(90000) })
+      .then((answer) => (answer.ok ? answer.json() : null)).catch(() => null);
+    if (health) return health;
+    await new Promise((done) => setTimeout(done, pause));
+  }
+  return null;
+}
+export const awake = knock(150000); /* every page knocks, so the desk is ready when somebody gets there */
+
+/* `changes` marks requests that alter the visitor's copy. Those are never sent twice. */
+export async function api(path, { method = "GET", body, changes = false, again = true } = {}) {
   let answer;
   try {
     answer = await fetch(`${base}/api/${path}`, {
       method,
       headers: { "X-Visitor": visitorCode(), ...(body ? { "Content-Type": "application/json" } : {}) },
       body: body && JSON.stringify(body),
-      signal: AbortSignal.timeout(wait),
+      signal: AbortSignal.timeout(90000),
     });
   } catch {
+    if (again && await knock(100000)) {
+      if (!changes) return api(path, { method, body, again: false });
+      throw Object.assign(new Error("The practice desk had to be woken up first. Please try once more."), { woken: true });
+    }
     throw new Error("The practice desk did not answer. Please check your connection and try again.");
   }
   const content = await answer.json().catch(() => null);
   if (!answer.ok) throw new Error(content?.error || "The practice desk could not handle that. Please try again.");
   return content;
 }
-
-/* The free server falls asleep when nobody uses it. A gentle knock on every page wakes it early. */
-export const awake = fetch(`${base}/api/health`, { signal: AbortSignal.timeout(120000) })
-  .then((answer) => (answer.ok ? answer.json() : null))
-  .catch(() => null);
 
 /* -- underlined words with a plain-English meaning ---------------------------------------------- */
 
