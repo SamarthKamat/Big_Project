@@ -3,7 +3,9 @@ import { evidenceView } from "./evidence.js";
 import { drawMap } from "./map.js";
 import { byRating, matches } from "./questions.js";
 
-const form = $("#filters"), cards = $("#cards"), count = $("#count"), sort = $("#sort"), detail = $("#detail");
+const form = $("#filters"), cards = $("#cards"), count = $("#count"), sort = $("#sort"), detail = $("#detail"), more = $("#more");
+const FIRST = 20; // cards shown before anyone asks for all of them
+let all = false;
 const ORDER = {
   rating: byRating,
   price: (a, b) => (a.card.price_range ?? 9) - (b.card.price_range ?? 9) || byRating(a, b),
@@ -38,7 +40,10 @@ function show() {
   const want = wanted(), found = restaurants.filter((r) => matches(r, want)).sort(ORDER[sort.value]);
   const extra = [exact.rating && `rated ${exact.rating} or higher`, exact.price && `${dollars(exact.price)} or less`].filter(Boolean);
   count.textContent = found.length ? `${plural(found.length, "restaurant")}${extra.length ? ", " + extra.join(", ") : ""}` : "Nothing matches. Try fewer words or a higher price.";
-  cards.replaceChildren(...found.map((r) => h("li", {}, h("a", { class: "mini", href: `#${r.id}` },
+  const shown = all ? found : found.slice(0, FIRST);
+  more.hidden = shown.length === found.length;
+  more.firstElementChild.textContent = `Show all ${found.length} restaurants`;
+  cards.replaceChildren(...shown.map((r) => h("li", {}, h("a", { class: "mini", href: `#${r.id}` },
     h("b", {}, r.card.name), h("span", { class: "where" }, r.card.location),
     h("span", { class: "marks" }, `${r.card.rating} out of 5`, h("i", {}, dollars(r.card.price_range))),
     h("span", {}, r.card.food_style), h("span", { class: "famous" }, r.card.signatures.join(", ")),
@@ -47,7 +52,8 @@ function show() {
   const link = new URLSearchParams(Object.entries(want).filter(([, v]) => v).map(([k, v]) => [k, String(v)]));
   history.replaceState(null, "", `${location.pathname}${link.size ? "?" + link : ""}${location.hash}`);
 }
-form.addEventListener("input", show);
+form.addEventListener("input", () => { all = false; show(); });
+more.addEventListener("click", () => { all = true; show(); $("a", cards.children[FIRST]).focus(); });
 form.addEventListener("submit", (e) => e.preventDefault());
 sort.addEventListener("change", show);
 show();
