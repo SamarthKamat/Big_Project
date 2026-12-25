@@ -204,6 +204,9 @@ def with_preview(html: str, page: str) -> str:
                   lambda _: f"<!-- preview:start -->\n{tags}\n<!-- preview:end -->", html, flags=re.S)
 
 
+TASTE = re.compile(r"\b(delicious|tasty|flavou?rful|aromatic|fragrant|savou?ry|appetizing|mouth-?watering)\b", re.I)  # nobody can see these
+
+
 def fill_pages(restaurants: list, statuses: Counter, log: dict, recipes: list) -> None:
     """Write the numbers, the opening example and the footer into the pages."""
     facts = sum(statuses[s] for s in ("exact", "reworded", "missing"))
@@ -219,6 +222,7 @@ def fill_pages(restaurants: list, statuses: Counter, log: dict, recipes: list) -
         "examples_copied": sum(look["ai_wrote"] == "upscale steakhouse" for look in looks),
         "facts_total": f"{facts:,}", "minutes_lab_1": run["minutes_lab_1"], "minutes_lab_2": run["minutes_lab_2"],
         "exact_share": rounded["exact"], "reworded_share": rounded["reworded"], "missing_share": rounded["missing"],
+        "taste_words": sum(bool(TASTE.search(r["description"])) for r in recipes),
         "tests": unittest.defaultTestLoader.discover(str(ROOT / "tests"), top_level_dir=str(ROOT)).countTestCases(),
     }
     star = next((r for r in recipes if r["id"] == run["photo_on_the_home_page"]), None)

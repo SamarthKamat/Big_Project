@@ -3,7 +3,7 @@ import { $, $$, h, load } from "./common.js";
 const form = $("#filters"), box = form.elements.q, plates = $("#plates"), tally = $("#tally"), detail = $("#detail"), more = $("#more");
 const FIRST = 10; // dishes shown before anyone asks for all of them
 let all = false;
-const IDEAS = ["wooden board", "cast iron", "sprinkled", "golden", "chopsticks", "steam"];
+const IDEAS = ["wooden board", "grill marks", "chopsticks", "cast-iron", "rose petals", "glossy"];
 
 /* Cut a sentence around the words that match and highlight them. Neighbours share one stroke. */
 function lit(text, isLit) {

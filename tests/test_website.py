@@ -55,6 +55,13 @@ class TestWebsite(unittest.TestCase):
             self.assertEqual(len(visit["photos"]), len(visit["captions"]))
             self.assertTrue(all((SITE / p).is_file() for p in visit["photos"]))
 
+    def test_the_counting_examples_quote_the_ai_correctly(self):
+        said = {r["id"]: r["description"] for r in load(SITE / "data" / "recipes.json")}
+        examples = re.findall(r'<figure data-recipe="(\d+)">.*?<q>(.*?)</q>', (SITE / "photos.html").read_text("utf-8"), flags=re.S)
+        self.assertEqual(len(examples), 3)
+        for number, quote in examples:
+            self.assertIn(quote, said[int(number)])
+
     def test_downloads_are_the_finished_files(self):
         for name in ("structured_restaurant_data.json", "augmented_food_recipe.json", "augmented_user_review.json"):
             self.assertEqual((SITE / "files" / name).read_bytes(), (ROOT / "data" / name).read_bytes(), name)
