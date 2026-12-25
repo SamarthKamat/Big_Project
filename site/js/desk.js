@@ -8,17 +8,17 @@ let desk = { restaurants: [], changes: [] };
 
 /* -- waking the program behind the desk ----------------------------------------------------------- */
 
-const slow = setTimeout(() => { $("#status-words").textContent = "Your desk is waking up. It sleeps when nobody is around, so this can take a minute."; }, 2500);
+const slow = setTimeout(() => { $("#status-words").textContent = "Your desk is waking up. This can take a minute."; }, 2500);
 awake.then(async (health) => {
   clearTimeout(slow);
   $("#status .spinner").remove();
   if (!health) {
-    $("#status-words").textContent = "The practice desk is not answering right now. The other pages work without it. Please try again in a few minutes.";
+    $("#status-words").textContent = "The practice desk is not answering. Please try again in a few minutes.";
     return;
   }
-  $("#status-words").textContent = health.uses_ai
-    ? `Ready. Your descriptions are read by AI: ${health.reader}.`
-    : "Ready. No AI is connected to the live desk at the moment, so a simple reader that follows fixed rules fills in the form here. The 210 cards in the guide were filled in by AI.";
+  $("#status-words").replaceChildren(...(health.uses_ai
+    ? [`Ready. An AI fills in the form here: ${health.reader}.`]
+    : ["Ready. A simple reader without AI fills in the form here. ", h("a", { href: "guide.html#desk-ai" }, "Why?")]));
   readButton.disabled = false;
   await guarded(async () => take(await api("desk")));
 });

@@ -54,6 +54,7 @@
 .dishes { padding-top: 32px; }
 .tally { display: flex; flex-wrap: wrap; gap: 6px 36px; align-items: baseline; margin-bottom: 22px; min-height: 3.4rem; font-size: 1.12rem; }
 .tally b { font-size: 2.2rem; line-height: 1; font-family: var(--title); font-weight: 400; margin-right: 8px; }
+.plates:empty { min-height: 100vh; } /* keeps the place while the photos are on their way */
 .plates { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 26px 18px; }
 .plate { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: start; cursor: pointer; }
 .plate img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; transition: scale .2s; }
@@ -89,7 +90,8 @@
 }
 
 /* -- the practice desk ------------------------------------------------------------------------------ */
-.status { display: flex; align-items: center; gap: 12px; margin-top: 22px; padding: 12px 18px; background: var(--deep); border-radius: 8px; width: fit-content; max-width: 78ch; }
+.status { display: flex; align-items: center; gap: 12px; margin-top: 22px; padding: 12px 18px; background: var(--deep); border-radius: 8px; width: fit-content; max-width: 78ch; min-height: 52px; }
+#samples:empty { min-height: 44px; }
 .spinner { width: 18px; height: 18px; border: 3px solid rgb(255 255 255 / .35); border-top-color: var(--poppy); border-radius: 50%; flex: none; animation: turn 1s linear infinite; }
 @keyframes turn { to { rotate: 360deg; } }
 #describe { display: grid; gap: 14px; margin-top: 18px; max-width: 860px; }

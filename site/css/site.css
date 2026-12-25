@@ -69,7 +69,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--title); font-size: 1.25rem; text-decoration: none; }
 .brand svg { width: 30px; height: 24px; }
 .top nav { display: flex; gap: 4px; margin-inline: -10px; }
-.top nav a { padding: 9px 10px; text-decoration: none; border-radius: 6px; }
+.top nav a { white-space: nowrap; padding: 9px 10px; text-decoration: none; border-radius: 6px; }
 .top nav a:hover { background: rgb(255 255 255 / .14); }
 .top nav a[aria-current] { box-shadow: inset 0 -3px var(--poppy); border-radius: 0; font-weight: 700; }
 .page-head { padding-top: clamp(24px, 4vw, 48px); padding-bottom: clamp(32px, 5vw, 60px); }
