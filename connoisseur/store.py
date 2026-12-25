@@ -65,7 +65,7 @@ class RestaurantDatabase:
             return []
         return [
             r for r in self.records
-            if all(word in json.dumps(r, ensure_ascii=False).lower() for word in wanted)
+            if all(word in json.dumps(list(r.values()), ensure_ascii=False).lower() for word in wanted)
         ]
 
     # -- writing ------------------------------------------------------------------------------

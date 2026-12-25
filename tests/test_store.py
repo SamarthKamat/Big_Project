@@ -70,6 +70,7 @@ class StoreTests(unittest.TestCase):
     def test_search_needs_every_word(self):
         self.assertEqual([r["itemId"] for r in self.db.search("CORTEZ santa")], [1000002])
         self.assertEqual(self.db.search("   "), [])
+        self.assertEqual(self.db.search("signatures"), [])  # the names of the boxes do not count
 
 
 if __name__ == "__main__":
