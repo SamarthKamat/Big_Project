@@ -56,6 +56,7 @@
 .tally b { font-size: 2.2rem; line-height: 1; font-family: var(--title); font-weight: 400; margin-right: 8px; }
 .plates:empty { min-height: 100vh; } /* keeps the place while the photos are on their way */
 .plates { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 26px 18px; }
+#more { margin-top: 30px; }
 .plate { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: start; cursor: pointer; }
 .plate img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; transition: scale .2s; }
 .plate:hover img { scale: 1.02; }
@@ -67,6 +68,7 @@
 .dish h3 { margin: 22px 0 6px; font-size: 1.1rem; }
 .dish ul, .dish ol { padding-left: 1.3em; display: grid; gap: 4px; }
 .dish .says { font-size: 1.12rem; line-height: 1.6; }
+.dish .says + .small { margin-top: 10px; }
 .visits { display: grid; gap: 36px; margin-top: 32px; }
 .visits article { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px clamp(24px, 4vw, 48px); align-items: center; }
 .visits img { border: 8px solid #fff; box-shadow: 0 14px 26px -14px rgb(3 32 38 / .55); }

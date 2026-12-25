@@ -1,11 +1,20 @@
 import { $, $$, h, load } from "./common.js";
 
-const form = $("#filters"), box = form.elements.q, plates = $("#plates"), tally = $("#tally"), detail = $("#detail");
+const form = $("#filters"), box = form.elements.q, plates = $("#plates"), tally = $("#tally"), detail = $("#detail"), more = $("#more");
+const FIRST = 10; // dishes shown before anyone asks for all of them
+let all = false;
 const IDEAS = ["wooden board", "cast iron", "sprinkled", "golden", "chopsticks", "steam"];
 
-/* Cut a sentence around the words that match, so they can be highlighted. */
+/* Cut a sentence around the words that match and highlight them. Neighbours share one stroke. */
 function lit(text, isLit) {
-  return text.split(/([\p{L}\p{N}'’-]+)/u).map((piece, i) => (i % 2 && isLit(piece.toLowerCase()) ? h("mark", {}, piece) : piece));
+  const pieces = text.split(/([\p{L}\p{N}'’-]+)/u), out = [];
+  for (let i = 0; i < pieces.length; i++) {
+    if (!(i % 2 && isLit(pieces[i].toLowerCase()))) { out.push(pieces[i]); continue; }
+    let stroke = pieces[i];
+    while (pieces[i + 1] === " " && isLit(pieces[i + 2].toLowerCase())) { stroke += ` ${pieces[i + 2]}`; i += 2; }
+    out.push(h("mark", {}, stroke));
+  }
+  return out;
 }
 const recipeText = (r) => [r.name, r.cuisine, ...r.ingredients, ...r.directions].join(" ").toLowerCase();
 
@@ -21,10 +30,14 @@ function show() {
   tally.replaceChildren(...(words.length
     ? [h("span", {}, h("b", {}, seen.length), `found by what the photo shows`), h("span", {}, h("b", {}, written.length), "found by the recipe text alone")]
     : [h("span", {}, h("b", {}, recipes.length), "dishes, each described by the AI")]));
-  plates.replaceChildren(...found.map((r) => h("li", {}, h("button", { type: "button", class: "plate", onclick: () => open(r, words) },
+  const shown = all ? found : found.slice(0, FIRST);
+  more.hidden = shown.length === found.length;
+  more.firstElementChild.textContent = `Show all ${found.length} dishes`;
+  plates.replaceChildren(...shown.map((r) => h("li", {}, h("button", { type: "button", class: "plate", onclick: () => open(r, words) },
     h("img", { src: r.photo, alt: "", loading: "lazy", width: 720, height: 720 }), h("b", {}, r.name),
     h("span", {}, words.length ? lit(sentenceWith(r.description, words), (w) => words.some((x) => w.includes(x))) : firstSentence(r.description))))));
 }
+function search() { all = false; show(); }
 const sentences = (text) => text.match(/[^.!?]+[.!?]+/g) ?? [text];
 const firstSentence = (text) => sentences(text)[0].trim();
 const sentenceWith = (text, words) => (sentences(text).find((s) => words.some((w) => s.toLowerCase().includes(w))) ?? firstSentence(text)).trim();
@@ -46,8 +59,9 @@ function open(r, words) {
 $("#close").addEventListener("click", () => detail.close());
 detail.addEventListener("click", (e) => { if (e.target === detail) detail.close(); });
 
-$("#ideas").append(...IDEAS.map((idea) => h("button", { type: "button", class: "chip", "aria-pressed": "false", onclick: () => { box.value = box.value === idea ? "" : idea; show(); } }, idea)));
-form.addEventListener("input", show);
+$("#ideas").append(...IDEAS.map((idea) => h("button", { type: "button", class: "chip", "aria-pressed": "false", onclick: () => { box.value = box.value === idea ? "" : idea; search(); } }, idea)));
+form.addEventListener("input", search);
+more.addEventListener("click", () => { all = true; show(); $("button", plates.children[FIRST]).focus(); });
 form.addEventListener("submit", (e) => e.preventDefault());
 box.value = new URLSearchParams(location.search).get("q") ?? IDEAS[0];
 show();
