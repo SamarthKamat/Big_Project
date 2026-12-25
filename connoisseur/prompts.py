@@ -36,7 +36,7 @@ EXAMPLE_OUTPUT = """{
 FIELD_GUIDE = """- "name" (text): the restaurant's name, exactly as written.
 - "location" (text): the city, town or neighbourhood.
 - "type" (text): the kind of venue, for example "casual taqueria" or "upscale steakhouse".
-- "food_style" (text): the cuisine, meaning what kind of food it serves, for example "Modern Italian" or "Korean fusion".
+- "food_style" (text): the cuisine or kind of food on the menu, for example "Modern Italian", "American steakhouse" or "brunch". Never an ingredient, a cooking tool or a venue.
 - "rating" (number or null): the star rating, for example 4.2.
 - "price_range" (whole number or null): count the dollar signs. $ is 1, $$ is 2, $$$ is 3, $$$$ is 4.
 - "signatures" (list of text): the dishes or drinks the description names.

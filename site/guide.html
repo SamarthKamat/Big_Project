@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide | Connoisseur Companion</title>
+<meta name="description" content="The whole project explained without technical words: a one-minute version, a glossary, honest answers, and the three completed notebooks.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/pages.css">
+<script src="config.js"></script>
+<script type="module" src="js/guide.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <a class="brand" href="index.html"><svg viewBox="0 0 30 24" aria-hidden="true"><rect width="30" height="24" rx="2.5" fill="#fff"/><path d="M0 6.5h30" stroke="#f0615a" stroke-width="1.6"/><rect x="4" y="10" width="17" height="4.6" rx="1" fill="#ffe45c"/><rect x="4" y="16.6" width="11" height="3.4" rx="1" fill="#ffb0d8"/></svg>Connoisseur Companion</a>
+  <nav aria-label="Pages"><a href="index.html">Story</a><a href="restaurants.html">Restaurants</a><a href="photos.html">Photos</a><a href="try.html">Try it</a><a href="guide.html" aria-current="page">Guide</a></nav>
+</header>
+<main id="main">
+<section class="band page-head sea">
+  <h1>The plain-English guide</h1>
+  <p class="lead">No technical knowledge needed. Read the first section aloud and you can explain this project to anyone.</p>
+  <nav class="jump" aria-label="On this page"><a href="#minute">In one minute</a><a href="#labs">The three labs</a><a href="#words">Words you may hear</a><a href="#questions">Questions people ask</a><a href="#technical">For technical readers</a></nav>
+</section>
+
+<section class="band" id="minute">
+  <h2>The whole project in one minute</h2>
+  <div class="aloud sheet lifted">
+    <p>Imagine a box with 210 handwritten notes about restaurants and 118 food photos. Lovely to read. Useless if you want to know, right now, where to get good seafood for a fair price.</p>
+    <p>So we hired some helpers. One reads each note and fills in an index card: name, place, food, price, rating, and what the place is famous for. A strict inspector checks that every card is filled in properly and sends the bad ones to a fixer. A fact-checker compares each card with the original note. Another helper looks at the photos and describes them in words.</p>
+    <p>Now the messy box is a tidy filing cabinet that anyone can search in a second. And at the front desk a person can add a card, correct it or throw it away, but only after answering one question: are you sure?</p>
+    <p>Three of the helpers are AI: the reader, the fixer and the one who describes photos. The inspector and the fact-checker are ordinary code, because checking should never depend on a good guess.</p>
+  </div>
+</section>
+
+<section class="band foam" id="labs">
+  <h2>The three labs, one step at a time</h2>
+  <div class="labs">
+    <article>
+      <h3>Lab 1: from paragraph to form</h3>
+      <p>An AI read 210 descriptions and turned each one into the same ten-box form. A checklist inspected every form, and a second AI was on standby to repair the ones that failed.</p>
+      <p><b>What came out:</b> 210 tidy records, <span data-stat="numbers_corrected">58</span> miscounted prices corrected along the way.</p>
+      <a class="shot" href="notebooks/lab-1.html"><img src="photos/screenshot-lab-1.webp" alt="Screenshot of the loop that structures all restaurants, with its output" loading="lazy" width="1200" height="800"></a>
+      <p><a href="notebooks/lab-1.html">Open the notebook</a></p>
+    </article>
+    <article>
+      <h3>Lab 2: from photo to words</h3>
+      <p>An AI that can see described 109 recipe photos. It also described 9 photos by a diner, this time after reading that diner's review, so it knew what mattered to them.</p>
+      <p><b>What came out:</b> every photo can now be found by what it shows.</p>
+      <a class="shot" href="notebooks/lab-2.html"><img src="photos/screenshot-lab-2.webp" alt="Screenshot of the loop that captions all recipe photos, with its output" loading="lazy" width="1200" height="800"></a>
+      <p><a href="notebooks/lab-2.html">Open the notebook</a></p>
+    </article>
+    <article>
+      <h3>Lab 3: a front desk for the data</h3>
+      <p>A small program with a menu lets a person look up, add, edit and delete restaurants. Adding one is easy: paste a paragraph, and the helpers from Lab 1 fill in the form.</p>
+      <p><b>What came out:</b> a safe way to keep the guide up to date, tested by little robots that play the visitor.</p>
+      <a class="shot" href="notebooks/lab-3.html"><img src="photos/screenshot-lab-3.webp" alt="Screenshot of the function that turns a new description into a record" loading="lazy" width="1200" height="800"></a>
+      <p><a href="notebooks/lab-3.html">Open the notebook</a></p>
+    </article>
+  </div>
+</section>
+
+<section class="band" id="words">
+  <h2>Words you may hear</h2>
+  <p class="lead">You can ignore all of these and still understand the project. But if someone drops one into the conversation, here is what they mean.</p>
+  <dl class="glossary" id="glossary"></dl>
+</section>
+
+<section class="band foam" id="questions">
+  <h2>Questions people ask</h2>
+  <div class="faq">
+    <details open><summary>Why not let the AI do everything?</summary><p>Because it is sometimes wrong and never says so. In this project it wrote the wrong price for <span data-stat="restaurants_corrected">58</span> of 210 restaurants, each time in a perfectly tidy form. Checking by plain code, and a final yes from a person, cost almost nothing and catch what the AI cannot see about itself.</p></details>
+    <details><summary>Did the AI make things up?</summary><p>Rarely. Of <span data-stat="facts_total">2,050</span> facts on the cards, <span data-stat="exact_share">92%</span> are word for word in the original text and <span data-stat="reworded_share">7%</span> are there in other words. The remaining <span data-stat="missing_share">1%</span> could not be matched and are marked on the card, so a person can look.</p></details>
+    <details><summary>Which AI is it?</summary><p>The course uses IBM Granite for text and Meta's Llama for photos, on IBM's computers. Those answer only inside the course's own lab. So everything you see here was made with two open models running on one ordinary computer: IBM Granite 4.0 H Tiny for the text and Qwen3-VL 4B for the photos. The notebooks switch to IBM's versions by themselves when you open them in the lab.</p></details>
+    <details><summary>Would it not be quicker by hand?</summary><p>At two minutes a card, 210 cards are seven hours of typing. The AI needed <span data-stat="minutes_lab_1">30</span> minutes on a computer without a graphics card, and it does not get bored at card 150.</p></details>
+    <details><summary>Are these restaurants real?</summary><p>No. The descriptions, reviews and photos are practice data that come with the course. The places on the map are real, the restaurants are not.</p></details>
+    <details><summary>What happens to what I type at the practice desk?</summary><p>It goes to this project's own server, which fills in the form and sends it back. Your practice copy is stored under a random code that only your browser knows, and it disappears when the server restarts. Please do not type anything private.</p></details>
+    <details><summary>Why does the practice desk sometimes need a minute?</summary><p>It runs on a free server that falls asleep when nobody is using it. The first visitor wakes it up. The rest of the site is always awake.</p></details>
+    <details><summary>What would come next?</summary><p>A guide that knows you. The course goes on to build an assistant that can take a wish like "somewhere cosy, not too loud, with great noodles" and explain its suggestions. That only works if the cards underneath are right, which is what this part is about.</p></details>
+  </div>
+</section>
+
+<section class="band" id="technical">
+  <h2>For technical readers</h2>
+  <div class="tech">
+    <ul class="plain">
+      <li><b>Extraction:</b> one-shot prompt, Pydantic schema, LLM repair loop with the validator's report and the source text, at most five rounds.</li>
+      <li><b>Checking:</b> a rule-based fact-finder aligns every value with character ranges in the source. Rating and price are read by regular expression and override the model.</li>
+      <li><b>Captions:</b> a vision model with one prompt for recipes and one that adds the diner's review as context.</li>
+      <li><b>Data management:</b> a menu-driven command-line app. Every write is confirmed, validated, saved atomically with a backup, and logged so it can be undone. Record numbers are never reused.</li>
+      <li><b>This site:</b> plain HTML, CSS and JavaScript on Render's static hosting, with a small FastAPI service behind the practice desk. The terminal there replays the real command-line app.</li>
+      <li><b>Tests:</b> <span data-stat="tests">70</span> automated tests, none of which needs an AI model to run.</li>
+    </ul>
+    <div>
+      <h3>Run it yourself</h3>
+      <pre class="screen">git clone https://github.com/SamarthKamat/Big_Project
+cd Big_Project
+pip install -r requirements.txt
+uvicorn api.main:app        # the website, on http://localhost:8000
+python -m connoisseur.cli   # the front desk in your terminal</pre>
+      <h3>Take the data</h3>
+      <ul class="plain">
+        <li><a href="files/structured_restaurant_data.json" download>structured_restaurant_data.json</a>, 210 restaurants</li>
+        <li><a href="files/augmented_food_recipe.json" download>augmented_food_recipe.json</a>, 109 recipes with photo descriptions</li>
+        <li><a href="files/augmented_user_review.json" download>augmented_user_review.json</a>, 10 reviews with photo descriptions</li>
+        <li><a href="https://github.com/SamarthKamat/Big_Project">All the code on GitHub</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+<!-- foot:start -->
+<!-- foot:end -->
+</body>
+</html>

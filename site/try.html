@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try it | Connoisseur Companion</title>
+<meta name="description" content="Describe a restaurant in your own words and watch the form fill itself in. Add, edit, delete and undo on your own practice copy.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/pages.css">
+<script src="config.js"></script>
+<script type="module" src="js/desk.js"></script>
+<script type="module" src="js/terminal.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <a class="brand" href="index.html"><svg viewBox="0 0 30 24" aria-hidden="true"><rect width="30" height="24" rx="2.5" fill="#fff"/><path d="M0 6.5h30" stroke="#f0615a" stroke-width="1.6"/><rect x="4" y="10" width="17" height="4.6" rx="1" fill="#ffe45c"/><rect x="4" y="16.6" width="11" height="3.4" rx="1" fill="#ffb0d8"/></svg>Connoisseur Companion</a>
+  <nav aria-label="Pages"><a href="index.html">Story</a><a href="restaurants.html">Restaurants</a><a href="photos.html">Photos</a><a href="try.html" aria-current="page">Try it</a><a href="guide.html">Guide</a></nav>
+</header>
+<main id="main">
+<section class="band page-head sea">
+  <h1>Your practice desk</h1>
+  <p class="lead">Describe a restaurant the way you would tell a friend about it. The form fills itself in, and nothing is saved until you say so. You work on a private copy of the guide, so you cannot break anything.</p>
+  <p class="status" id="status" role="status"><span class="spinner" aria-hidden="true"></span><span id="status-words">Opening your desk</span></p>
+</section>
+
+<section class="band write">
+  <h2>Describe a restaurant</h2>
+  <form id="describe">
+    <label for="words">Write your own, or start from one of these</label>
+    <div class="chips" id="samples" role="group" aria-label="Examples"></div>
+    <textarea class="sheet lifted" id="words" rows="7" maxlength="4000" required></textarea>
+    <p class="buttons"><button class="button" id="read" type="submit" disabled>Fill in the form</button></p>
+  </form>
+  <div id="result" aria-live="polite"></div>
+</section>
+
+<section class="band foam" id="copy">
+  <h2>Your copy of the guide</h2>
+  <p class="lead" id="copy-words">It starts with all 210 restaurants. Edit one, delete one, then take it back.</p>
+  <div class="copy-bar">
+    <label>Find a restaurant <input class="field" type="search" id="find" placeholder="name, place or dish" autocomplete="off"></label>
+    <p class="buttons"><button class="button small-button" id="undo" type="button" disabled>Undo the last change</button><button class="button quiet small-button" id="reset" type="button" disabled>Start over</button></p>
+  </div>
+  <p class="copy-count" id="copy-count" aria-live="polite"></p>
+  <ul class="rows" id="rows"></ul>
+</section>
+
+<section class="band deep" id="terminal">
+  <h2>The same desk, by typing</h2>
+  <p class="lead">This is the actual <button class="term" data-term="command-line">command-line</button> program from the third lab, running live with its own practice copy. Type a number and press Enter, or watch one of the demonstrations.</p>
+  <div class="chips" id="demos" role="group" aria-label="Demonstrations"></div>
+  <div class="terminal" id="screen-box">
+    <pre id="screen" aria-live="polite"></pre>
+    <form id="type-line" class="type-line" hidden><label for="line" id="question"></label><input id="line" autocomplete="off" autocapitalize="off" spellcheck="false"></form>
+  </div>
+  <p class="buttons"><button class="button quiet small-button" id="again" type="button">Start this program again</button></p>
+</section>
+
+<dialog class="ask-box" id="sure" aria-labelledby="sure-title">
+  <form method="dialog">
+    <h2 id="sure-title"></h2>
+    <div id="sure-body"></div>
+    <p class="buttons"><button class="button" id="sure-yes" value="yes"></button><button class="button quiet" value="no">Cancel</button></p>
+  </form>
+</dialog>
+<dialog class="ask-box wide-box" id="edit" aria-labelledby="edit-title">
+  <form method="dialog" id="edit-form">
+    <h2 id="edit-title"></h2>
+    <div class="edit-fields" id="edit-fields"></div>
+    <p class="problem" id="edit-problem" role="alert"></p>
+    <p class="buttons"><button class="button" type="submit" value="save">Save</button><button class="button quiet" type="button" id="edit-cancel">Cancel</button></p>
+  </form>
+</dialog>
+</main>
+<!-- foot:start -->
+<!-- foot:end -->
+</body>
+</html>

@@ -14,17 +14,19 @@ from .schema import Restaurant
 
 VENUES = (
     "taqueria|bistro|brasserie|trattoria|osteria|ristorante|pizzeria|steakhouse|chophouse|smokehouse|"
-    "gastropub|brewpub|brewery|pub|tavern|diner|cafe|café|coffeehouse|coffee shop|bakery|patisserie|"
+    "gastropub|brewpub|brewery|pub|tavern|taverna|diner|cafe|café|coffeehouse|coffee shop|bakery|patisserie|"
     "creamery|deli|delicatessen|food truck|food hall|noodle bar|noodle house|noodle shop|ramen bar|"
-    "ramen shop|sushi bar|sushi counter|oyster bar|raw bar|wine bar|tapas bar|cocktail bar|juice bar|"
-    "soup bar|izakaya|omakase|cantina|rotisserie|crab shack|seafood shack|shack|grill|grille|tearoom|"
-    "tea house|dim sum house|dim sum parlor|barbecue joint|burger joint|joint|eatery|canteen|cafeteria|"
-    "supper club|lounge|parlor|parlour|market|restaurant|kitchen|dining room|bar|spot"
+    "ramen shop|ramen den|sushi bar|sushi counter|oyster bar|raw bar|wine bar|tapas bar|cocktail bar|juice bar|"
+    "soup bar|izakaya|omakase|cantina|rotisserie|crab shack|seafood shack|shack|grill|grille|tearoom|tea room|"
+    "tea house|teahouse|dim sum house|dim sum parlor|barbecue joint|burger joint|joint|eatery|canteen|cafeteria|"
+    "supper club|speakeasy|lounge|parlor|parlour|market|restaurant|kitchen|tasting room|dining room|beer hall|"
+    "beer garden|counter|stand|stall|truck|loft|boutique|establishment|hotspot|hideaway|institution|house|"
+    "pit|hall|room|den|haven|sanctuary|retreat|staple|bar|spot|place"
 )
 MANNERS = (
     "casual|upscale|cozy|elegant|rustic|modern|contemporary|intimate|family-run|family-owned|"
     "family-friendly|fine-dining|fine dining|high-end|fast-casual|hip|trendy|classic|historic|vintage|"
-    "retro|sleek|chic|lively|quaint|refined|romantic|neighborhood|beachfront|waterfront|rooftop|"
+    "retro|sleek|chic|lively|quaint|refined|romantic|neighborhood|beachfront|waterfront|rooftop|cheerful|"
     "roadside|open-air|sophisticated|minimalist|bustling|laid-back|old-school|artisanal|white-tablecloth"
 )
 CUISINES = (
@@ -35,15 +37,23 @@ CUISINES = (
     "Lebanese|Israeli|Moroccan|Persian|Middle Eastern|Ethiopian|Eritrean|Nigerian|Indian|Nepalese|"
     "Pakistani|Afghan|Burmese|Thai|Vietnamese|Laotian|Cambodian|Filipino|Malaysian|Indonesian|"
     "Singaporean|Chinese|Cantonese|Sichuan|Szechuan|Taiwanese|Hunan|Shanghainese|Japanese|Korean|"
-    "Pan-Asian|Asian|German|Austrian|Polish|Russian|Ukrainian|Scandinavian|Nordic|British|Irish"
+    "Pan-Asian|Asian|German|Austrian|Polish|Russian|Ukrainian|Scandinavian|Nordic|Danish|British|Irish|"
+    "Himalayan|Levantine|Latin|Iberian|Bavarian|Alpine|Californian-Mexican|Dim Sum|Sushi|Ramen|Pizza|BBQ|"
+    "Brunch|Breakfast|Bakery|Steak|Oyster|Noodle|Tapas|Fried Chicken|Burger"
 )
-SIGNATURE_CUES = (
-    r"known for|famous for|famed for|celebrated for|renowned for|loved for|beloved for|acclaimed for|"
-    r"signature (?:dishes?|items?|plates?) (?:include|are|is|like|such as)|signatures? (?:include|are|is)|"
-    r"specialt(?:y|ies) (?:include|are|is)|specializ(?:es|ing) in|must-(?:try|order|have)s?(?: dishes?)?"
-    r"(?: include| are| is|:)?|don't miss|do not miss|standouts? (?:include|are|is)|"
-    r"highlights? (?:include|are|is)|favorites? (?:include|are|is|like)|line up for|come for|"
-    r"(?:be sure to |make sure to )?(?:try|order)|serving|serves|features|featuring|boasts|offers"
+SIGNATURE_CUES = (  # strongest hints first
+    r"(?:best |well |widely )?known for|famous for|famed for|celebrated for|renowned for|loved for|beloved for|"
+    r"acclaimed for|praised for|specializ(?:es|ing) in|signature (?:dish|dishes|items?|plates?) (?:include|are|is|like|such as)|"
+    r"signatures? (?:include|are|is)|specialt(?:y|ies) (?:include|are|is)|swear by|line up for|come for|return for|flock for",
+    r"must-(?:try|order|have)s?(?: dishes?)?(?: include| are| is|:)?|don't miss|do not miss|"
+    r"(?:standouts?|highlights?|favorites?|star of the menu) (?:include|are|is|like)|(?:be sure to |make sure to )?(?:try|order)|"
+    r"go-to for|(?:the )?place for|excels? (?:at|in)|focus(?:es)? on|pairs|dishes? like|plates? of|bowls? of|menu of",
+    r"serving|serves|features|featuring|boasts|offers|offering|delivers|delivering|with (?:its|their)",
+)
+DISH_ENDS = (  # words after which the dishes are over and something else begins
+    r"[.;!?]|,?\s(?:while|but|though|although|where|which|that|served|serving|set|eaten|enjoyed|providing|offering|creating|"
+    r"making|bringing|all|amid|amidst|alongside|against|surrounded|inside|under|beneath|overlooking|in an?|in the|in its|"
+    r"at an?|on an?|with an?|with views|for an?|to a|as)\s"
 )
 COMPLAINT_CUES = (
     r"however|unfortunately|downsides?|drawbacks?|be warned|complain\w*|criticiz\w*|the only (?:catch|issue|"
@@ -60,7 +70,8 @@ SMALL = "of|the|de|la|le|del|di|da|du|el|los|las|les|and|&|y|e|at|on|by|n'"
 OPENERS = set(
     "a an the in at on for from with if when while where nestled tucked located situated set perched "
     "hidden step head visit discover welcome experience there this these few just whether known famous "
-    "located one don't expect prices guests diners regulars its it's".split()
+    "located one don't expect prices guests diners regulars its it's we i you my our they he she me us last "
+    "yesterday today tonight great lovely amazing best good nice really very so went had ate".split()
 )
 
 
@@ -95,10 +106,11 @@ def _price(text: str) -> Optional[int]:
 
 def _name_and_location(text: str):
     proper = re.compile(
-        r"[A-Z0-9][\w'’&-]*(?:\s+(?:(?:" + SMALL + r")\s+)*(?:[A-Z0-9][\w'’&-]*|&))*"
+        r"(?:[A-Z][\w'’&-]*|\d+\s+[A-Z][\w'’&-]*)(?:\s+(?:(?:" + SMALL + r"|\+)\s+)*(?:[A-Z0-9][\w'’&-]*|&))*"
     )
     first = " ".join(_sentences(text)[:2])
-    place = re.search(r"\b(?:in|near|outside|from|of|to)\s+((?:the\s+)?(?:[A-Z][\w'’.-]+)(?:\s+(?:[A-Z][\w'’-]+))*)", first)
+    word = r"(?:St\.|[A-Z][\w'’-]+)"
+    place = re.search(rf"\b(?:in|near|outside|from|of)\s+((?:the\s+)?{word}(?:\s+{word})*)", first)
     location = _clean(place.group(1)) if place else ""
 
     best, best_score = "", -1.0
@@ -106,13 +118,13 @@ def _name_and_location(text: str):
         words = match.group().split()
         while words and words[0].lower().strip("'’") in OPENERS and not (words[0] == "The" and len(words) > 1):
             words.pop(0)
-        name = _clean_name(" ".join(words))
-        if not name or name == location:
+        name = _clean_name(" ".join(words), first[match.end():])
+        if not name or name in location or location and name.removeprefix("The ") in location:
             continue
         after, before = first[match.end() : match.end() + 14], first[: match.start()]
         score = min(len(words), 4) - match.start() / 80
-        score += 2.5 if re.match(r"\s*(?:,|is\b|\(|offers|serves|brings|has\b|stands|delivers|features)", after) else 0
-        score += 1.5 if re.search(r"(?:\bat|called|named|visit|:|,)\s*$", before) else 0
+        score += 2.5 if re.match(r"\s*(?:,|is\b|in\b|\(|offers|serves|brings|has\b|stands|delivers|features)", after) else 0
+        score += 1.5 if re.search(r"(?:\bat|\bto|\bby|called|named|visit(?:ed)?|tried|love|:|,)\s*$", before) else 0
         score -= 2 if re.search(r"\b(?:in|near|of|from)\s*$", before) else 0
         score -= 2 if re.fullmatch(CUISINES, name, flags=re.I) else 0
         if score > best_score:
@@ -120,48 +132,90 @@ def _name_and_location(text: str):
     return best, location
 
 
-def _clean_name(name: str) -> str:
-    return re.sub(r"['’]s$", "", name.strip(" ,;:."))
+def _clean_name(name: str, what_follows: str) -> str:
+    """"Tony's is lovely" keeps its 's, "Tony's pizza is lovely" is about Tony."""
+    belongs = re.match(r"\s+(?!is\b|in\b|on\b|at\b|has\b|and\b|serves|offers|was\b|near\b)[a-z]", what_follows)
+    name = name.strip(" ,;:.")
+    return re.sub(r"['’]s$", "", name) if belongs else name
+
+
+def _introduction(text: str):
+    """Many descriptions open with "X is a relaxed and hip German beer hall that...". Split that
+    phrase into its mood ("relaxed and hip") and its kind of place ("German beer hall")."""
+    word = r"[\w'’éñ&-]+"
+    match = re.search(rf"\b(?:is|as|remains|feels like|stands as)\s+(?:an?|the)\s+((?:{word},?\s+){{0,7}}?(?:{VENUES}))\b(?![\s-]+(?:{VENUES})\b)", text, flags=re.I)
+    if not match:
+        return None, None
+    phrase = match.group(1)
+    mood = re.match(rf"({word}(?:,\s*{word})*,?\s+and\s+{word}|{word},\s*{word})\s+(?=\S)", phrase)
+    if mood and not re.search(rf"\b(?:{CUISINES})\b", mood.group(1)):
+        return _clean(mood.group(1)), _clean(phrase[mood.end():])
+    lead = re.match(rf"({MANNERS})\s+", phrase, flags=re.I)
+    return (lead.group(1) if lead else None), _clean(phrase)
 
 
 def _venue(text: str) -> str:
-    pattern = rf"\b((?:(?:{MANNERS})[\s,]+(?:and\s+)?)*(?:(?:[\w-]+)\s+)?(?:{VENUES}))\b"
-    found = [m.group(1) for m in re.finditer(pattern, text, flags=re.I)]
+    _, kind = _introduction(text)
+    if kind:
+        return kind
+    pattern = rf"\b((?:(?:{MANNERS})[\s,]+(?:and\s+)?)*(?:[\w'’-]+\s+)?(?:{VENUES}))\b"
+    found = [re.sub(r"^\S*[A-Z'’]\S*\s+(?=\S+$)|^(?:a|an|the|my|our|this|that)\s+", "", m.group(1)).lower()
+             for m in re.finditer(pattern, text, flags=re.I)]
     if not found:
         return "restaurant"
-    generic = re.compile(r"(?:restaurant|kitchen|dining room|bar|spot|market)$", re.I)
+    generic = re.compile(r"(?:restaurant|kitchen|dining room|room|house|hall|counter|stand|bar|spot|place|market)$", re.I)
     found.sort(key=lambda phrase: (bool(generic.search(phrase)), -len(phrase.split())))
     return _clean(found[0])
 
 
 def _cuisine(text: str) -> str:
     chain = rf"\b((?:(?:[\w]+-inspired|modern|classic|traditional|authentic|coastal|contemporary|regional)\s+)?(?:{CUISINES})(?:(?:-inspired|-style)?[\s-]+(?:and\s+)?(?:{CUISINES}|cuisine|cooking|fare|food|dishes|classics|flavors|grill|small plates))*)\b"
-    found = [m.group(1) for m in re.finditer(chain, text)]
-    return _clean(max(found, key=len)) if found else "not specified"
+    _, kind = _introduction(text)
+    for source in (kind or "", text):  # the opening sentence is the best place to look
+        found = [m.group(1) for m in re.finditer(chain, source, flags=re.I)]
+        if found:
+            return _clean(max(found, key=len))
+    return "not specified"
 
 
 def _signatures(text: str) -> List[str]:
-    for match in re.finditer(rf"\b(?:{SIGNATURE_CUES})\b", text, flags=re.I):
-        rest = re.split(r"[.;!?]|\s(?:while|but|though|although|served in|set in|in a|with a)\s", text[match.end() :], maxsplit=1)[0]
-        parts = [_clean(p) for p in re.split(r",\s*(?:and\s+)?|\s+and\s+(?=(?:a|an|the|its|their)\s)|\s+or\s+", rest)]
-        parts = [p for p in parts if 1 < len(p.split()) <= 9 and not re.search(rf"\b(?:{MOOD_WORDS})\b", p, flags=re.I)]
-        if parts:
-            return parts[:5]
-    return []
+    text = re.sub(r"\b\d(?:\.\d+)?\s*/\s*5\b", "", text)
+    for cues in SIGNATURE_CUES:
+        for match in re.finditer(rf"\b(?:{cues})\b", text, flags=re.I):
+            rest = re.split(DISH_ENDS, text[match.end() :], maxsplit=1, flags=re.I)[0]
+            parts = [_clean(p) for p in re.split(r",\s*(?:and\s+)?|\s+and\s+(?!\w+$)|\s+or\s+", rest)]
+            parts = [p for p in parts if 1 <= len(p.split()) <= 9 and len(p) > 3
+                     and not re.search(rf"\b(?:{MOOD_WORDS}|{SETTING_WORDS}|environment|aesthetic|furniture|accents|lighting|"
+                                       r"experience|menu|service|rating|craft|commitment|selection|crowd|vibes?)\b", p, flags=re.I)]
+            if parts:
+                return parts[:5]
+    praised = re.findall(r"\b(?:great|amazing|delicious|fantastic|incredible|excellent|best)\s+([a-z][\w'’-]+(?:\s+[\w'’-]+){0,2}?)(?=[,.!;]|\s+and\b|$)", text, flags=re.I)
+    return [_clean(p) for p in praised if not re.search(r"\b(?:staff|service|place|time|prices?|value|spot|food|view)\b", p, flags=re.I)][:5]
 
 
 def _mood(text: str) -> Optional[str]:
-    before = re.search(rf"((?:[\w'’-]+,?\s+(?:and\s+)?){{1,3}}(?:{MOOD_WORDS}))\b", text, flags=re.I)
-    after = re.search(rf"(?:{MOOD_WORDS})\s+is\s+([^.,;]+)", text, flags=re.I)
-    phrase = after.group(1) if after else before.group(1) if before else None
-    return _clean(phrase) if phrase else None
+    mood, _ = _introduction(text)
+    if mood:
+        return mood
+    after = re.search(rf"\b(?:{MOOD_WORDS})\s+is\s+([^.,;]+)", text, flags=re.I)
+    before = re.search(rf"\b((?:[\w'’-]+,\s+)?(?:[\w'’-]+\s+and\s+)?[\w'’-]+)\s+(?:{MOOD_WORDS})\b", text, flags=re.I)
+    phrase = after.group(1) if after else before.group(1) if before else ""
+    phrase = re.sub(r"^(?:an?|the|its|their|with|for|of|that|this|and|communal|overall)\s+", "", _clean(phrase), flags=re.I)
+    return phrase if len(phrase) > 3 and phrase.lower() not in OPENERS else None
 
 
 def _setting(text: str) -> str:
-    clauses = [c for s in _sentences(text) for c in re.split(r",\s+(?=with|where|set|featuring|offering)|;\s+", s)]
+    """The clause with the most words about walls, windows, views and gardens."""
+    clauses = [c for sentence in _sentences(text) for c in re.split(r"[,;]\s+", sentence) if "/5" not in c]
+    lead = re.compile(
+        r"^(?:(?:all|and|perfectly|providing|offering|boasting|featuring|creating|bringing|served|set|enjoyed|eaten|housed|"
+        r"located|perched|nestled|tucked|while|where|with|in|on|at|it|is|has|its|their|the|a|an|space|interior|environment|features|feels like)\s+)+", re.I)
     score = lambda clause: len(re.findall(rf"\b(?:{SETTING_WORDS})\b", clause, flags=re.I))
     best = max(clauses, key=score, default="")
-    return _clean(best)[:200] if score(best) else "not described"
+    if not score(best):
+        return "not described"
+    trimmed = lead.sub("", _clean(best))
+    return (trimmed if len(trimmed.split()) > 1 else _clean(best))[:200]
 
 
 def _complaints(text: str) -> List[str]:

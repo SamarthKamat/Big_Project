@@ -1,0 +1,21 @@
+/* Every technical word used on the site, explained the way you would to a friend. */
+export const GLOSSARY = [
+  { key: "ai", word: "AI", meaning: "A computer program that has learned patterns from a huge number of examples, so it can read, write or describe things. It is good with language and can be wrong with full confidence.", like: "A very well-read assistant who never says \"I'm not sure\"." },
+  { key: "llm", word: "Language model (LLM)", meaning: "The kind of AI behind chat assistants. It has read an enormous amount of text and works out which words should come next.", like: "The word suggestions on your phone, but vastly better read." },
+  { key: "prompt", word: "Prompt", meaning: "The written instructions we give an AI.", like: "The note you leave for a new colleague: here is the job, here is how it should look." },
+  { key: "one-shot", word: "One-shot prompting", meaning: "Showing the AI one finished example before asking it to do the job.", like: "\"Here is one I filled in earlier.\"" },
+  { key: "unstructured", word: "Unstructured data", meaning: "Information inside free-flowing text, photos or sound. People understand it, computers cannot sort it.", like: "A long letter from a friend about their holiday." },
+  { key: "structured", word: "Structured data", meaning: "The same information, but with every piece in its own labelled box.", like: "An address book, or a passport form." },
+  { key: "json", word: "JSON", meaning: "A strict way of writing down information so that any program can read it. One missing comma and the whole form is unreadable.", like: "A form with labelled boxes, for computers." },
+  { key: "schema", word: "Schema", meaning: "The list of boxes a form must have and what may go in each one.", like: "The rules printed on the back of a tax form." },
+  { key: "validation", word: "Validation", meaning: "Checking a finished form against the schema. Ordinary code does this: strict, instant and never in a hurry.", like: "The clerk who hands your form back because you forgot the date." },
+  { key: "repair", word: "Auto-repair loop", meaning: "Sending a rejected form back to the AI together with the reason, again and again, until it passes.", like: "Homework returned with a note in the margin." },
+  { key: "hallucination", word: "Hallucination", meaning: "When an AI states something that is not true, or not in the text, in a perfectly confident tone.", like: "A guide who invents a story rather than admit they do not know." },
+  { key: "vision", word: "Vision model", meaning: "An AI that can look at a picture and answer in words.", like: "Describing a photo to someone over the phone." },
+  { key: "caption", word: "Caption", meaning: "A sentence or two describing what a picture shows. Once a photo has one, you can search for it.", like: "The line under a newspaper photo." },
+  { key: "multimodal", word: "Multimodal", meaning: "Able to work with more than one kind of information, here text and photos.", like: "Reading a recipe and looking at the picture next to it." },
+  { key: "command-line", word: "Command line", meaning: "Using a computer by typing answers to its questions instead of clicking.", like: "Texting with a program." },
+  { key: "unit-test", word: "Unit test", meaning: "A tiny robot that uses the program and checks that the right thing happened. Ours press the buttons after every change to the code.", like: "Tugging the seat belt before you drive off." },
+  { key: "api", word: "API", meaning: "The hatch between this website and the program behind it: a request goes in, an answer comes out.", like: "The window between a restaurant's dining room and its kitchen." },
+  { key: "open-model", word: "Open model", meaning: "An AI model that anyone may download and run on their own computer.", like: "A published recipe, as opposed to a secret one." },
+];

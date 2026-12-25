@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photos | Connoisseur Companion</title>
+<meta name="description" content="109 recipe photos and 9 photos by a diner, described in words by an AI so that you can search them by how they look.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/caprasimo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/pages.css">
+<script src="config.js"></script>
+<script type="module" src="js/photos.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <a class="brand" href="index.html"><svg viewBox="0 0 30 24" aria-hidden="true"><rect width="30" height="24" rx="2.5" fill="#fff"/><path d="M0 6.5h30" stroke="#f0615a" stroke-width="1.6"/><rect x="4" y="10" width="17" height="4.6" rx="1" fill="#ffe45c"/><rect x="4" y="16.6" width="11" height="3.4" rx="1" fill="#ffb0d8"/></svg>Connoisseur Companion</a>
+  <nav aria-label="Pages"><a href="index.html">Story</a><a href="restaurants.html">Restaurants</a><a href="photos.html" aria-current="page">Photos</a><a href="try.html">Try it</a><a href="guide.html">Guide</a></nav>
+</header>
+<main id="main">
+<section class="band page-head sea">
+  <h1>Photos you can search</h1>
+  <p class="lead">An AI that can see looked at every photo and wrote down what was there. So try searching for something you could only know by looking.</p>
+  <form class="filters" id="filters" role="search">
+    <label class="wide">What do you see on the plate?
+      <input type="search" id="q" name="q" autocomplete="off"></label>
+  </form>
+  <div class="chips" id="ideas" role="group" aria-label="Ideas to search for"></div>
+</section>
+<section class="band dishes">
+  <div class="tally" id="tally" aria-live="polite"></div>
+  <ul class="plates" id="plates"></ul>
+</section>
+<section class="band foam" id="visits">
+  <h2>Photos from a diner</h2>
+  <p class="lead">One diner reviewed ten restaurants and took photos at seven of them. Here the AI saw the photo and read the review, so it could notice what mattered to the person who was there.</p>
+  <div class="visits" id="visit-list"></div>
+</section>
+<dialog class="detail" id="detail" aria-labelledby="detail-name">
+  <div class="detail-bar"><h2 id="detail-name"></h2><button class="button quiet small-button" id="close" type="button">Close</button></div>
+  <div id="detail-body"></div>
+</dialog>
+</main>
+<!-- foot:start -->
+<!-- foot:end -->
+</body>
+</html>
