@@ -28,6 +28,7 @@ from connoisseur.evidence import check_card, count_statuses, findings_to_dict  #
 from scripts.prepare_map import to_map  # noqa: E402
 
 DATA, SITE = ROOT / "data", ROOT / "site"
+ADDRESS = "https://connoisseur-companion-n14n.onrender.com"
 REPOSITORY = "https://github.com/SamarthKamat/Big_Project"
 BRANCH = "claude/gifted-clarke-hk5a1l"  # where the finished work is; change to "main" after merging
 CODE = REPOSITORY if BRANCH == "main" else f"{REPOSITORY}/tree/{BRANCH}"
@@ -185,6 +186,22 @@ def words_only_in(caption: str, recipe: dict) -> str:
     return marked.replace("</mark> <mark>", " ")
 
 
+def with_preview(html: str, page: str) -> str:
+    """What a chat or social network shows when someone shares the page."""
+    title = re.search(r"<title>(.*?)</title>", html)[1]
+    text = re.search(r'<meta name="description" content="([^"]*)"', html)[1]
+    tags = f'''<meta property="og:type" content="website">
+<meta property="og:site_name" content="Connoisseur Companion">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{text}">
+<meta property="og:url" content="{ADDRESS}/{page}">
+<meta property="og:image" content="{ADDRESS}/share.jpg">
+<meta property="og:image:alt" content="A typed restaurant description next to the finished index card, with matching highlights">
+<meta name="twitter:card" content="summary_large_image">'''
+    return re.sub(r"<!-- preview:start -->.*?<!-- preview:end -->",
+                  lambda _: f"<!-- preview:start -->\n{tags}\n<!-- preview:end -->", html, flags=re.S)
+
+
 def fill_pages(restaurants: list, statuses: Counter, log: dict, recipes: list) -> None:
     """Write the numbers, the opening example and the footer into the pages."""
     facts = sum(statuses[s] for s in ("exact", "reworded", "missing"))
@@ -222,6 +239,7 @@ def fill_pages(restaurants: list, statuses: Counter, log: dict, recipes: list) -
         html = re.sub(r'aria-label="[^"]*"( data-stat-label="facts_label")', lambda m: f'aria-label="{label}"{m[1]}', html)
         html = re.sub(rf'href="{REPOSITORY}[^"]*"', f'href="{CODE}"', html)
         html = re.sub(r"git clone .*", CLONE, html)
+        html = with_preview(html, "" if page.name == "index.html" else page.name)
         page.write_text(html, encoding="utf-8")
     print("  pages filled in:", stats)
 

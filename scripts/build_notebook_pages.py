@@ -16,7 +16,7 @@ from nbconvert import HTMLExporter
 from nbconvert.preprocessors import CoalesceStreamsPreprocessor
 from PIL import Image
 
-from scripts.build_site_data import BRANCH, REPOSITORY
+from scripts.build_site_data import BRANCH, REPOSITORY, with_preview
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
@@ -69,6 +69,7 @@ def page(name: str, file: str, title: str, lead: str) -> str:
     head = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{escape(lead)}">', head)
     head = re.sub(r'\s*<script type="module"[^>]*></script>', "", head)
     head = head.replace("<title>", '<base href="../">\n<title>', 1).replace("</head>", '<link rel="stylesheet" href="css/notebook.css">\n</head>')
+    head = with_preview(head, address)
     foot = shell[shell.index("<!-- foot:start -->"):]
     return f'''{head}<a class="skip"{header}<main id="main">
 <section class="band page-head sea">
