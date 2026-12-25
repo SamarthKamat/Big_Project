@@ -202,11 +202,10 @@ def read_description(body: Description):
 # -- the practice desk --------------------------------------------------------------------------
 
 def desk_view(db) -> dict:
-    history = db.history()
-    changes = [
-        {"action": e["action"], "name": (e["after"] or e["before"])["name"], "time": e["time"]}
-        for e in history
-    ]
+    changes = []
+    for entry in db.history():
+        card = entry["after"] or entry["before"]
+        changes.append({"action": entry["action"], "itemId": card["itemId"], "name": card["name"], "time": entry["time"]})
     return {"restaurants": db.records, "changes": changes}
 
 

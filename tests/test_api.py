@@ -56,7 +56,7 @@ class ApiTests(unittest.TestCase):
     def test_edit_delete_and_undo(self):
         self.web.put("/api/desk/restaurants/1000001", headers=ANNA, json={"card": {"rating": 3.5}, "confirmed": True})
         desk = self.web.delete("/api/desk/restaurants/1000002?confirmed=true", headers=ANNA).json()
-        self.assertEqual([c["action"] for c in desk["changes"]], ["edit", "delete"])
+        self.assertEqual([(c["action"], c["itemId"]) for c in desk["changes"]], [("edit", 1000001), ("delete", 1000002)])
         for _ in range(2):
             desk = self.web.post("/api/desk/undo", headers=ANNA, json={"confirmed": True}).json()
         self.assertEqual(desk["restaurants"], THREE_RESTAURANTS)

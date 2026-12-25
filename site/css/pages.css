@@ -120,7 +120,7 @@ textarea.sheet { width: 100%; border: 0; border-top: 6px solid var(--margin-red)
 .rows { list-style: none; padding: 0; display: grid; gap: 8px; }
 .rows li { display: grid; grid-template-columns: 1fr auto auto; gap: 8px 10px; align-items: center; background: #fff; padding: 12px 18px; }
 .row-more { display: block; color: var(--soft); font-size: .98rem; }
-.tag { display: inline-block; margin-left: 10px; padding: 0 10px; border-radius: 12px; background: var(--poppy); font-size: .88rem; }
+.tag { display: inline-block; margin-left: 6px; padding: 0 10px; border-radius: 12px; background: var(--poppy); font-size: .88rem; }
 .ask-box { width: min(520px, calc(100vw - 32px)); border: 0; border-radius: 10px; padding: 28px; color: var(--ink); max-height: calc(100dvh - 32px); overflow: auto; }
 .ask-box::backdrop { background: rgb(4 32 40 / .72); }
 .ask-box h2 { font-size: 1.6rem; margin-bottom: 12px; }

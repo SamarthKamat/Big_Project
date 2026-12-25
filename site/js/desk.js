@@ -126,16 +126,17 @@ const VERB = { add: "added", edit: "edited", delete: "deleted" };
 function take(answer) { desk = answer; show(); }
 
 function show() {
-  const want = $("#find").value, touched = new Set(desk.changes.map((c) => c.name));
+  const want = $("#find").value;
+  const turn = new Map(desk.changes.map((change, k) => [change.itemId, k])); /* by number, because some restaurants share a name */
   const all = desk.restaurants.map((r) => ({ id: r.itemId, card: r }));
-  const found = all.filter((r) => matches(r, { q: want })).sort((a, b) => touched.has(b.card.name) - touched.has(a.card.name));
+  const found = all.filter((r) => matches(r, { q: want })).sort((a, b) => (turn.get(b.id) ?? -1) - (turn.get(a.id) ?? -1));
   const last = desk.changes.at(-1);
   $("#undo").disabled = !last;
   $("#undo").textContent = last ? `Undo: ${VERB[last.action]} ${last.name}` : "Undo the last change";
   $("#reset").disabled = !last;
   $("#copy-count").textContent = want ? `${plural(found.length, "restaurant")} found in your ${all.length}.` : `${plural(all.length, "restaurant")} in your copy${found.length > 8 ? ". The first 8 are shown" : ""}.`;
   $("#rows").replaceChildren(...found.slice(0, want ? 20 : 8).map(({ card }) => h("li", {},
-    h("div", {}, h("b", {}, card.name), touched.has(card.name) && h("span", { class: "tag" }, " changed by you"),
+    h("div", {}, h("b", {}, card.name), turn.has(card.itemId) && [" ", h("span", { class: "tag" }, desk.changes[turn.get(card.itemId)].action === "add" ? "added by you" : "changed by you")],
       h("span", { class: "row-more" }, ["location", "rating", "price_range", "food_style"].map((field) => (field === "rating" && card.rating ? card.rating : asText(field, card[field]))).filter((fact) => fact !== "not mentioned").join(" · "))),
     h("button", { type: "button", class: "button quiet small-button", "aria-label": `Edit ${card.name}`, onclick: () => change(card) }, "Edit"),
     h("button", { type: "button", class: "button quiet small-button", "aria-label": `Delete ${card.name}`, onclick: () => remove(card) }, "Delete"))));
