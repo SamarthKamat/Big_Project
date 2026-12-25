@@ -44,12 +44,10 @@ const sentenceWith = (text, words) => (sentences(text).find((s) => words.some((w
 
 function open(r, words) {
   $("#detail-name").textContent = r.name;
-  const small = new Set("a an and are as at be by dish for from has in into is it its of on or over side small surrounded that the their this to top with within which while".split(" "));
-  const onlySeen = (word) => word.length > 3 && !small.has(word) && !r.written.includes(word.replace(/(es|s|ed|ing)$/, ""));
   $("#detail-body").replaceChildren(h("div", { class: "dish" },
     h("img", { src: r.photo, alt: r.description, width: 720, height: 720 }),
     h("div", {},
-      h("p", { class: "says" }, lit(r.description, onlySeen)),
+      h("p", { class: "says" }, lit(r.description, (word) => r.only_seen.includes(word))),
       h("p", { class: "small" }, "Written by the AI after looking at the photo. Highlighted words appear nowhere in the recipe."),
       h("h3", {}, "Ingredients"), h("ul", {}, r.ingredients.map((x) => h("li", {}, x))),
       h("h3", {}, `Directions (${r.total_time}, serves ${r.servings})`), h("ol", {}, r.directions.map((x) => h("li", {}, x))))));

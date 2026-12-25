@@ -102,9 +102,29 @@ def restaurants_for_site(cards: list, log: dict, places: dict) -> tuple:
     return rows, statuses
 
 
+WORD = r"[^\W\d_]+(?:-[^\W\d_]+)*"
+TASTE = re.compile(r"\b(delicious|tasty|flavou?rful|aromatic|fragrant|savou?ry|appetizing|mouth-?watering)\b", re.I)  # nobody can see these
+FILLER = set("""accompanied accompaniments across adding additional against alongside among appeal appear appearance appearing appears
+    arranged around artfully atop background base been beside between both center complete completes components consistency contain
+    containing contains contrast contrasting contrasts cooked cooking creating customizable dish distinct each edge edges emphasizing enhancing enjoyed evenly extra
+    featuring features filled finely fresh freshly from garnish garnished garnishes generous generously gently have holding holds
+    homemade indicating ingredients into inviting just large likely main meal meant more nearby neatly nestled others over overall
+    pieces placed prepared preparation presentation presented ready rest resting rests retain retaining scattered seasoned seasoning
+    served serving setup several show showing shows side sides sits slight slightly small some suggest suggesting suggests surface
+    surfaces surrounded surrounding texture textured textures that their them they throughout topped under used visible visual
+    well-cooked well-seasoned which while whole with within""".split())
+
+
+def only_seen(recipe: dict) -> list:
+    """The words about the look of a dish that its recipe never uses."""
+    written = " ".join([recipe["name"], recipe["cuisine"], *recipe["ingredients"], *recipe["directions"]]).lower()
+    words = {w for w in re.findall(WORD, recipe["image_description"].lower()) if len(w) > 3 and w not in FILLER and not TASTE.search(w)}
+    return sorted(w for w in words if re.sub(r"(es|s|ed|ing)$", "", w) not in written)
+
+
 def recipes_for_site(recipes: list) -> list:
     return [{**{k: r[k] for k in ("id", "name", "cuisine", "servings", "total_time", "ingredients", "directions")},
-             "photo": f"photos/recipe-{r['id']}.webp", "description": r["image_description"]} for r in recipes]
+             "photo": f"photos/recipe-{r['id']}.webp", "description": r["image_description"], "only_seen": only_seen(r)} for r in recipes]
 
 
 def visits_for_site(reviews: list, cards: list) -> list:
@@ -171,18 +191,9 @@ def opening_example(r: dict) -> str:
             + "\n      ".join(rows) + "</dl></div>")
 
 
-def words_only_in(caption: str, recipe: dict) -> str:
-    """Highlight the words of a caption that the recipe itself never uses."""
-    written = " ".join([recipe["name"], recipe["cuisine"], *recipe["ingredients"], *recipe["directions"]]).lower()
-    small = set("with and the its for from that which while into onto over atop appears likely slightly possibly".split())
-
-    def mark(match):
-        word = match.group()
-        stem = re.sub(r"(es|s|ed|ing)$", "", word.lower())
-        known = len(word) <= 3 or word.lower() in small or stem in written
-        return word if known else f"<mark>{word}</mark>"
-
-    marked = re.sub(r"[A-Za-z]+(?:-[A-Za-z]+)*", mark, escape(caption, quote=False))
+def words_only_in(caption: str, seen: list) -> str:
+    """Highlight the words of a photo description that the recipe itself never uses."""
+    marked = re.sub(WORD, lambda m: f"<mark>{m.group()}</mark>" if m.group().lower() in seen else m.group(), escape(caption, quote=False))
     return marked.replace("</mark> <mark>", " ")
 
 
@@ -202,9 +213,6 @@ def with_preview(html: str, page: str) -> str:
 <meta name="twitter:card" content="summary_large_image">'''
     return re.sub(r"<!-- preview:start -->.*?<!-- preview:end -->",
                   lambda _: f"<!-- preview:start -->\n{tags}\n<!-- preview:end -->", html, flags=re.S)
-
-
-TASTE = re.compile(r"\b(delicious|tasty|flavou?rful|aromatic|fragrant|savou?ry|appetizing|mouth-?watering)\b", re.I)  # nobody can see these
 
 
 def fill_pages(restaurants: list, statuses: Counter, log: dict, recipes: list) -> None:
@@ -230,7 +238,7 @@ def fill_pages(restaurants: list, statuses: Counter, log: dict, recipes: list) -
     if star:
         blocks["photo"] = (
             f'<div class="photo-proof"><img class="lifted" src="{star["photo"]}" width="720" height="720" loading="lazy" alt="{escape(star["name"])}">'
-            f'<blockquote>{words_only_in(star["description"], star)}</blockquote></div>\n        '
+            f'<blockquote>{words_only_in(star["description"], star["only_seen"])}</blockquote></div>\n        '
             f'<figcaption class="small">{escape(star["name"])}, in the AI\'s words. The highlighted ones appear nowhere in the recipe.</figcaption>')
     for page in sorted(SITE.glob("*.html")):
         html = page.read_text("utf-8")

@@ -55,6 +55,13 @@ class TestWebsite(unittest.TestCase):
             self.assertEqual(len(visit["photos"]), len(visit["captions"]))
             self.assertTrue(all((SITE / p).is_file() for p in visit["photos"]))
 
+    def test_highlighted_words_are_really_missing_from_the_recipe(self):
+        for r in load(SITE / "data" / "recipes.json"):
+            recipe = " ".join([r["name"], r["cuisine"], *r["ingredients"], *r["directions"]]).lower()
+            for word in r["only_seen"]:
+                self.assertIn(word, r["description"].lower())
+                self.assertNotRegex(recipe, rf"\b{re.escape(word)}\b", r["name"])
+
     def test_the_counting_examples_quote_the_ai_correctly(self):
         said = {r["id"]: r["description"] for r in load(SITE / "data" / "recipes.json")}
         examples = re.findall(r'<figure data-recipe="(\d+)">.*?<q>(.*?)</q>', (SITE / "photos.html").read_text("utf-8"), flags=re.S)
