@@ -40,19 +40,21 @@ class ChatClient:
         self.retries = retries
         self.http = httpx.Client(timeout=timeout, transport=transport)
 
-    def complete(self, system_msg, prompt_txt, max_tokens=900) -> str:
+    def complete(self, system_msg, prompt_txt) -> str:
         """Send one message and return the reply, retrying if the service is briefly busy."""
         messages = [
             {"role": "system", "content": system_msg},
             {"role": "user", "content": prompt_txt},
         ]
+        # A finished form is short. The extra room is for models that think in writing before they answer.
+        settings = {"temperature": 0, "max_tokens": 4000}
         reason = "it did not answer"
         for attempt in range(self.retries):
             if attempt:
                 time.sleep(2**attempt)
             try:
-                url, headers, params, body = self._request(messages, max_tokens)
-                response = self.http.post(url, headers=headers, params=params, json=body)
+                url, headers, params, body = self._request(messages)
+                response = self.http.post(url, headers=headers, params=params, json={**body, **settings})
             except httpx.TransportError as error:
                 reason = f"the connection failed ({type(error).__name__})"
                 continue
@@ -63,11 +65,13 @@ class ChatClient:
                     reason = "it sent an answer that could not be read"
                     continue
             reason = f"it answered with error {response.status_code}"
-            if response.status_code not in RETRYABLE_STATUS:
+            if response.status_code == 400 and settings:
+                settings = {}  # some models refuse such settings, so ask again without them
+            elif response.status_code not in RETRYABLE_STATUS:
                 break
         raise AIUnavailable(f"The AI service ({self.label}) is not available: {reason}.")
 
-    def _request(self, messages, max_tokens):
+    def _request(self, messages):
         """Return (url, headers, query parameters, body) for this service."""
         raise NotImplementedError
 
@@ -99,18 +103,12 @@ class WatsonxClient(ChatClient):
             self._token_expires = time.time() + float(payload.get("expires_in", 3600))
         return self._token
 
-    def _request(self, messages, max_tokens):
+    def _request(self, messages):
         return (
             f"{self.url}/ml/v1/text/chat",
             {"Authorization": f"Bearer {self._bearer_token()}"},
             {"version": WATSONX_API_VERSION},
-            {
-                "model_id": self.model,
-                "project_id": self.project_id,
-                "messages": messages,
-                "max_tokens": max_tokens,
-                "temperature": 0,
-            },
+            {"model_id": self.model, "project_id": self.project_id, "messages": messages},
         )
 
 
@@ -123,10 +121,9 @@ class CompatibleClient(ChatClient):
         self.api_key = api_key
         self.label = label or model
 
-    def _request(self, messages, max_tokens):
+    def _request(self, messages):
         headers = {"Authorization": f"Bearer {self.api_key}"} if self.api_key else {}
-        body = {"model": self.model, "messages": messages, "max_tokens": max_tokens, "temperature": 0}
-        return f"{self.base_url}/chat/completions", headers, None, body
+        return f"{self.base_url}/chat/completions", headers, None, {"model": self.model, "messages": messages}
 
 
 def get_client(env=None):

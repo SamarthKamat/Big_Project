@@ -41,6 +41,16 @@ class ConnectionTests(unittest.TestCase):
         client = CompatibleClient("http://ai.test/v1/", "m", transport=httpx.MockTransport(lambda r: replies.pop(0)))
         self.assertEqual(client.complete("s", "p"), "ok")
 
+    def test_a_model_that_refuses_extra_settings_is_asked_again_without_them(self):
+        bodies = []
+        def fussy(request):
+            bodies.append(json.loads(request.content))
+            return httpx.Response(400) if "temperature" in bodies[-1] else answer("ok")
+        client = CompatibleClient("http://ai.test/v1", "m", transport=httpx.MockTransport(fussy))
+        self.assertEqual(client.complete("s", "p"), "ok")
+        self.assertGreaterEqual(bodies[0]["max_tokens"], 2000)  # room for models that think before they answer
+        self.assertEqual(set(bodies[1]), {"model", "messages"})
+
     def test_a_refused_key_fails_at_once_and_never_shows_the_key(self):
         calls = []
         def refuse(request):
